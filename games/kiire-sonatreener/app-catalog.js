@@ -36,7 +36,8 @@ window.EDUKASS_CATALOG=[
     {kind:"custom",handler:"deutschPaulaLesson",title:"Урок 3 — Paula: проверка понимания текста · 03.10.26",meta:"39 слов · 24 предложения · 🔊 озвучка"},
     {kind:"custom",handler:"deutschEliasLesson",title:"Урок 4 — Elias Meier · Reflexive Verben",meta:"15 предложений · построчный перевод · 🔊 озвучка"},
     {kind:"custom",handler:"deutschWoWohinLesson",title:"Урок 5 — Wo? / Wohin? · 04.11.26",meta:"10 предложений · 8 карточек · тренажёр Wo/Wohin"},
-    {kind:"custom",handler:"deutschOrteEinkaufen",title:"Урок 6 — Orte und Einkaufen · 27.11.26",meta:"5 этапов · карточки · правила · конструктор · диалог"}
+    {kind:"custom",handler:"deutschOrteEinkaufen",title:"Урок 6 — Orte und Einkaufen · 27.11.26",meta:"5 этапов · карточки · правила · конструктор · диалог"},
+    {kind:"custom",handler:"deutschNeueWoerter",title:"Урок 7 — Neue Wörter · 01.12.26",meta:"20 новых слов · перевод · карточки в обе стороны"}
   ]},
   {id:"eesti-kirjandus",label:"Eesti kirjandus",icon:"📖",lessons:[
     {kind:"core",lang:"et",topic:"sonad-1"},
