@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sõnatreener">
 <title>Sõnatreener — EDUKASS</title>
-<link rel="manifest" href="./manifest.webmanifest?v=20261126-1">
+<link rel="manifest" href="./manifest.webmanifest?v=20261202-2">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -62,7 +62,7 @@
 (()=>{const b=document.getElementById('shortcutBtn');if(!b)return;const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(standalone){b.textContent='✓ Готово';b.disabled=true}else{b.onclick=()=>alert('Открой меню браузера и выбери «Добавить на главный экран».')}})();
 </script>
 <script src="./trainer.js?v=20261126-1"></script>
-<script src="./app-catalog.js?v=20261202-1"></script>
+<script src="./app-catalog.js?v=20261202-2"></script>
 <script>
 (()=>{
   const card=document.getElementById('card'),libraryBtn=document.getElementById('libraryBtn'),reviewBtn=document.getElementById('reviewBtn'),deutschBtn=document.getElementById('deutschBtn'),tabEt=document.getElementById('tabEt'),tabDe=document.getElementById('tabDe'),pill=document.getElementById('pill'),sub=document.getElementById('sub');
@@ -313,6 +313,7 @@
 <script src="./deutsch-wo-wohin-lesson.js?v=20261107-1"></script>
 <script src="./deutsch-orte-einkaufen.js?v=20261128-1"></script>
 <script src="./deutsch-neue-woerter.js?v=20261201-1"></script>
+<script src="./deutsch-personalpronomen.js?v=20261202-2"></script>
 <script src="./russian-e-i-lesson.js?v=20261106-1"></script>
 <script src="./music-lesson-1.js?v=20261003-3"></script>
 <script src="./music-minecraft-rockopera-lesson.js?v=20261121-1"></script>
@@ -337,6 +338,7 @@
     "wo-wohin":"deutschWoWohinLesson",
     "orte-einkaufen":"deutschOrteEinkaufen",
     "neue-woerter":"deutschNeueWoerter",
+    "personalpronomen":"deutschPersonalpronomen",
     "russian-e-i":"russianEiSuffixLesson",
     "kalad":"kalaKehaosadLesson",
     "konn":"konnLesson",
