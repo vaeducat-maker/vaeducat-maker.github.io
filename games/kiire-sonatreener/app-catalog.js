@@ -52,7 +52,8 @@ window.EDUKASS_CATALOG=[
     {kind:"custom",handler:"litAliceChapter2",title:"Урок 10 — Alice imedemaal · 2. peatükk",meta:"10 вопросов и коротких ответов · построчный перевод"},
     {kind:"custom",handler:"litAliceChapter3",title:"Урок 11 — Alice imedemaal · 3. peatükk: Röövik ja Irvik-Kass",meta:"10 вопросов · минимум 2 предложения · скрываемый перевод"},
     {kind:"custom",handler:"litAliceNov21",title:"Урок 12 — Alice: otsused ja grammatika · 21.11.2026",meta:"25 предложений · грамматические ответы · мнение 94 слова · перевод"},
-    {kind:"custom",handler:"litAliceChapter4Nov28",title:"Урок 13 — Alice imedemaal · 4. peatükk · 26.–28.11.2026",meta:"Классная работа · словарь и конспект · домашняя работа с ответами"}
+    {kind:"custom",handler:"litAliceChapter4Nov28",title:"Урок 13 — Alice imedemaal · 4. peatükk · 26.–28.11.2026",meta:"Классная работа · словарь и конспект · домашняя работа с ответами"},
+    {kind:"custom",handler:"litAliceQueenGardenNov30",title:"Урок 14 — Südamekuninganna aed · 30.11.2026",meta:"12 утверждений Õige/Vale · 8 исправленных предложений · домашняя работа"}
   ]},
   {id:"muusika",label:"Muusika",icon:"🎵",lessons:[
     {kind:"custom",handler:"musicLesson1",title:"Урок 1 — Kontrolltöö: tämber, dünaamika · 03.10.26",meta:"19 эстонских слов · 13 музыкальных терминов"},
