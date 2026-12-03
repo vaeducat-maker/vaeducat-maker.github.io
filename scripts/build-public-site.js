@@ -10,6 +10,10 @@ const MAX_STATIC_ASSET_BYTES = 25 * 1024 * 1024;
 const MAX_FREE_PLAN_FILES = 20_000;
 
 const publicFiles = [
+  'rahvakalender/detsember/index.html',
+  'rahvakalender/detsember/detsember-plakat.webp',
+  'rahvakalender/detsember/detsember-teaser.mp4',
+  'rahvakalender/detsember/esitlus/index.html',
   'rahvakalender/november/index.html',
   'rahvakalender/november/november-plakat.webp',
   'rahvakalender/november/november-teaser.mp4',
