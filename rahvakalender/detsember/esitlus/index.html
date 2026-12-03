@@ -66,7 +66,28 @@ function endIntro(){clearTimeout(timer);intro=false;paused=false;go(0)}
 function startTimer(){start=performance.now();timer=setTimeout(endIntro,remaining)}
 function play(){clearTimeout(timer);if(prefs.matches){endIntro();return}intro=true;paused=false;remaining=8200;$('#pause').textContent='Ⅱ Paus';go(0);startTimer()}
 function reveal(i){const p=$('.lines').children[i];if(!p)return;p.classList.remove('pending');p.removeAttribute('aria-hidden');p.classList.add('new');setControls()}
-function forward(){if(intro){endIntro();return}if(shown<slides[index].lines.length){shown++;reveal(shown-1)}else if(index===slides.length-1){play()}else{go(index+1);}}
+// Track actual engagement, not the automatically played intro or an iframe load.
+let presentationStartTracked=false;
+if(window===window.parent){
+ window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};
+ window.plausible.init=window.plausible.init||function(options){window.plausible.o=options||{}};
+ window.plausible.init({autoCapturePageviews:false});
+ const analytics=document.createElement('script');
+ analytics.src='https://plausible.io/js/pa-3mkwYCn93BZZKvx5orDK8.js';
+ analytics.async=true;
+ document.head.append(analytics);
+}
+function trackPresentationStart(){
+ if(presentationStartTracked)return;
+ try{
+  const owner=window.parent;
+  if(typeof owner.plausible!=='function')return;
+  const placement=owner===window?'standalone':owner.location.pathname==='/'?'homepage':'calendar';
+  owner.plausible('Detsember Presentation Start',{props:{placement}});
+  presentationStartTracked=true;
+ }catch{/* Read-only previews and blocked analytics must not affect navigation. */}
+}
+function forward(){if(intro){endIntro();return}if(shown<slides[index].lines.length){shown++;reveal(shown-1)}else if(index===slides.length-1){play()}else{if(index===0)trackPresentationStart();go(index+1);}}
 function back(){if(intro||index===0)return;if(shown>0){shown--;const p=$('.lines').children[shown];p.classList.remove('new');p.classList.add('pending');p.setAttribute('aria-hidden','true');setControls();}else go(index-1,true)}
 $('#next').onclick=forward;$('#back').onclick=back;$('#replay').onclick=play;
 scene.addEventListener('click',e=>{if(e.target.closest('#poster')||e.clientX<0||performance.now()<ignore)return; if(getSelection()?.toString())return;forward()});
