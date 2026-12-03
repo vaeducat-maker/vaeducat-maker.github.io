@@ -13,6 +13,24 @@ const candidateRoots=new Set(['games','materials','proov']);
 const crypto=require('node:crypto');
 const PUBLIC_ENTRY_APPROVAL='quality/publication-approvals/stolbiki-20261031.json';
 function isAuthorizedSharedPublication(file){
+  // This owner-approved December release uses the same exact-blob mechanism
+  // as November. It grants no permissions to different bytes or future releases.
+  if(['index.html','data/catalog.json'].includes(file)){
+    const p=path.join(ROOT,'quality/publication-approvals/detsember-20261203.json');
+    if(fs.existsSync(p)){
+      const r=JSON.parse(fs.readFileSync(p,'utf8'));
+      const audit='scripts/november-publication-browser-audit.js';
+      const signed=r.allowedChangedSharedFiles||{};
+      if(r.schemaVersion===1&&r.status==='owner-approved-publication'&&r.ownerApproval===true&&
+         r.changeId==='detsember-20261203'&&r.publicEntry==='rahvakalender/detsember/index.html'&&
+         r.catalogId==='rahvakalender-detsember'&&r.sourceAudit===audit&&
+         Object.keys(signed).length===3&&
+         ['index.html','materials/index.html','data/catalog.json'].every(key=>{
+           const b=fs.readFileSync(path.join(ROOT,key));
+           return crypto.createHash('sha1').update('blob '+b.length).update(Buffer.from([0])).update(b).digest('hex')===signed[key];
+         })&&fs.readFileSync(path.join(ROOT,audit),'utf8').includes('DECEMBER_PUBLICATION_BROWSER_AUDIT'))return true;
+    }
+  }
   // Exact-byte scoped approval for the owner-approved rounding game release.
   if(['index.html','data/catalog.json'].includes(file)){
     const p=path.join(ROOT,'quality/publication-approvals/umardamine-20261125.json');

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "status": "owner-approved-publication",
+  "ownerApproval": true,
+  "changeId": "detsember-20261203",
+  "publicEntry": "rahvakalender/detsember/index.html",
+  "catalogId": "rahvakalender-detsember",
+  "sourceAudit": "scripts/november-publication-browser-audit.js",
+  "allowedChangedSharedFiles": {
+    "index.html": "9af533bb4141e68ae7292ecd05e831e5aa577478",
+    "materials/index.html": "ffed78f09c08cec6b8cd4023f91d0ef31beee24d",
+    "data/catalog.json": "c80c4280da4d3957dbabd9d04400b1e381e24f12"
+  },
+  "ownerDecision": "2026-12-03: owner approved the December presentation and authorized GitHub merge and publication on edukass.ee; December replaces November only in UUS, while November remains in Eesti keel."
+}
