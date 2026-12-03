@@ -13,6 +13,28 @@ const candidateRoots=new Set(['games','materials','proov']);
 const crypto=require('node:crypto');
 const PUBLIC_ENTRY_APPROVAL='quality/publication-approvals/stolbiki-20261031.json';
 function isAuthorizedSharedPublication(file){
+  // Exact winter homepage bytes, retaining the already-approved December catalog unchanged.
+  if(['index.html','data/catalog.json'].includes(file)){
+    const recordPath=path.join(ROOT,'quality/publication-approvals/winter-home-20261203.json');
+    if(fs.existsSync(recordPath)){
+      const r=JSON.parse(fs.readFileSync(recordPath,'utf8'));
+      const prior=JSON.parse(fs.readFileSync(path.join(ROOT,'quality/publication-approvals/detsember-20261203.json'),'utf8'));
+      const audit='scripts/november-publication-browser-audit.js';
+      const signed=r.allowedChangedSharedFiles||{};
+      const matches=(key,hash)=>{
+        const body=fs.readFileSync(path.join(ROOT,key));
+        return /^[a-f0-9]{40}$/.test(hash||'')&&
+          crypto.createHash('sha1').update('blob '+body.length).update(Buffer.from([0])).update(body).digest('hex')===hash;
+      };
+      if(r.schemaVersion===1&&r.status==='owner-approved-publication'&&r.ownerApproval===true&&
+         r.changeId==='winter-home-20261203'&&r.publicEntry==='index.html'&&r.sourceAudit===audit&&
+         Object.keys(signed).length===1&&matches('index.html',signed['index.html'])&&
+         prior.ownerApproval===true&&prior.status==='owner-approved-publication'&&
+         prior.changeId==='detsember-20261203'&&
+         ['data/catalog.json','materials/index.html'].every(k=>matches(k,prior.allowedChangedSharedFiles[k]))&&
+         fs.readFileSync(path.join(ROOT,audit),'utf8').includes('DECEMBER_HOME_HERO_AUDIT'))return true;
+    }
+  }
   // This owner-approved December release uses the same exact-blob mechanism
   // as November. It grants no permissions to different bytes or future releases.
   if(['index.html','data/catalog.json'].includes(file)){

@@ -95,25 +95,19 @@ const server=http.createServer((req,res)=>{
    if(width===390)await page.screenshot({path:path.join(evidence,'detsember-presentation-390.png')});
 
    await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
-   await page.locator('.home-new-grid > article').first().waitFor();
-   assert.equal(await page.locator('#uus a[href="/rahvakalender/november/"]').count(),0,'November must no longer be featured');
-   const firstCard=await page.locator('.home-new-grid > article').first().evaluate(el=>({tag:el.tagName,classes:el.className,outer:el.outerHTML.slice(0,350)}));
-   console.log('DETSEMBER NEW FIRST CARD',JSON.stringify(firstCard));
-   assert.equal(await page.locator('.home-new-grid > article').first().getAttribute('data-edukass-rahvakalender-detsember'),'','December is not newest');
+   const hero=page.locator('main > .top-december-promo').first();
+   assert.equal(await hero.locator('h1').innerText(),'Rahvakalender: detsember');
+   assert.equal(await hero.locator('iframe[src="/rahvakalender/detsember/esitlus/"]').count(),1);
+   const homeDeck=hero.frameLocator('iframe');
+   assert.equal(await homeDeck.locator('h1').textContent(),'Detsember');
+   const cover=await hero.locator('iframe').boundingBox();
+   assert(cover&&cover.y+cover.height*.3<=height,'Presentation must be visible on entry');
+   assert.equal(await hero.locator('a[href="/rahvakalender/detsember/esitlus/"]').count(),1);
+   assert.equal(await hero.locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
+   assert.equal(await page.locator('#uus a[href^="/rahvakalender/"]').count(),0,'Calendar card must be in the hero only');
+   assert.equal(await page.locator('.home-new-grid > article').first().getAttribute('data-edukass-umardamine'),'','Rounding must be first in UUS');
    assert.equal(await page.locator('.home-new-grid > article').count(),5,'UUS must show exactly five newest materials');
-   assert.equal(await page.locator('.home-new-grid [data-kosmos-material]').count(),0,'Old Kosmos cutouts must not override UUS');
-   assert.equal(await page.locator('.home-new-grid > article').first().locator('img[src="/rahvakalender/detsember/detsember-plakat.webp"]').count(),1,'Homepage poster preview missing');
-   assert((await page.locator('.home-new-grid > article').first().innerText()).includes('Rahvakalender: detsember'),'Newest card title missing');
-   assert.equal(await page.locator('#dec-magnet-video source[src="/rahvakalender/detsember/detsember-teaser.mp4"]').count(),1,'Approved MP4 source missing');
-   const videoFlags=await page.locator('#dec-magnet-video').evaluate(v=>({auto:v.autoplay,muted:v.muted,loop:v.loop,inline:v.playsInline,controls:v.controls}));
-   assert(videoFlags.auto&&videoFlags.muted&&videoFlags.loop&&videoFlags.inline&&!videoFlags.controls,'Autoplay / muted / inline / loop flags incorrect: '+JSON.stringify(videoFlags));
-   await page.locator('.dec-magnet').scrollIntoViewIfNeeded();
-   await page.waitForFunction(()=>document.querySelector('.dec-magnet')?.classList.contains('is-live'),null,{timeout:15000});
-   const teaser=await page.locator('.dec-magnet').evaluate(el=>({height:el.getBoundingClientRect().height,href:el.getAttribute('href'),badge:el.querySelector('.dec-magnet-badge')?.textContent}));
-   assert(teaser.height>=290,'Detsembri animatsioon on liiga väike');
-   assert.equal(teaser.href,'/rahvakalender/detsember/','Full lesson link missing from teaser');
-   assert(teaser.badge.includes('Plakat ärkab ellu'),'Live poster invitation missing');
-   if(width===390){await page.locator('.home-new-grid').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(evidence,'detsember-home-new-390.png')})}
+   if(width===390)await page.screenshot({path:path.join(evidence,'december-home-hero-390.png')});
 
    await page.goto(origin+'/materials/#eesti-keel',{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('#eesti-keel a[href="/rahvakalender/november/"]').count()>=1,true,'Missing in Eesti keel');
@@ -122,7 +116,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('#kaelised-oskused a[href="loika-kosmoserada/"]').count()>=1,true,'Legacy cutouts must remain in their category');
    await context.close();
   }
-  console.log('PASS DECEMBER_PUBLICATION_BROWSER_AUDIT: December in UUS and Eesti keel; November landing, presentation, and catalog preserved; 390/844/1440 px');
+  console.log('PASS DECEMBER_PUBLICATION_BROWSER_AUDIT + DECEMBER_HOME_HERO_AUDIT: presentation in homepage hero, rounding first in UUS, both months in Eesti keel; 390/844/1440 px');
  }finally{
   await browser.close();
   await new Promise(resolve=>server.close(resolve));

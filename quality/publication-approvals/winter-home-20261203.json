@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "owner-approved-publication",
+  "ownerApproval": true,
+  "changeId": "winter-home-20261203",
+  "publicEntry": "index.html",
+  "sourceAudit": "scripts/november-publication-browser-audit.js",
+  "allowedChangedSharedFiles": {
+    "index.html": "1cfe7b87cdff3a046628b9a8afcd04f375aa454f"
+  },
+  "ownerDecision": "2026-12-03: owner explicitly approved publishing the homepage switch on edukass.ee: interactive December presentation as the opening section; rounding game first in UUS. The presentation, game, and catalog pages are unchanged."
+}
