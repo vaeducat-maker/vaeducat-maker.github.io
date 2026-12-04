@@ -7,7 +7,8 @@
   "catalogId": "sonasalat-talv-komplekt",
   "sourceAudit": "scripts/quality-talv-komplekt-acceptance.js",
   "allowedChangedSharedFiles": {
-    "data/catalog.json": "52469cdcb3137da9b7fb77027fdfd20fdfb975e0",
-    "materials/index.html": "664f1055d911467fad1df26d03fe86164bb15431"
-  }
+    "data/catalog.json": "f64a4770ba8c7159a006c4a9486a60201266ab3a",
+    "materials/index.html": "85b5314e1b913f2d8a5604cbfcb2c8e84ccd4d62"
+  },
+  "ownerDecision": "Owner requested the approved light poster and video both on the kit page and in the first Eesti keel card. No homepage or UUS change."
 }
