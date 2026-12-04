@@ -55,11 +55,22 @@ async function audit(){
    await act(page.locator('#check'));
    assert.equal(await page.locator('#answer-0').getAttribute('aria-invalid'),'true');
    assert.equal(await page.locator('.board').count(),0);
-   await page.locator('#answer-0').fill('');
-   await act(page.locator('#letters button').filter({hasText:'ü'}));
-   assert.equal(await page.locator('#answer-0').inputValue(),'ü');
-   for(const [i,[w]] of p.rows.entries())await page.locator('#answer-'+i).fill(w);
+   assert.equal(await page.locator('#answer-0').getAttribute('inputmode'),'none');
+   const keys=await page.locator('#letters button').evaluateAll(bs=>bs.map(b=>b.dataset.key));
+   assert.deepEqual(keys.slice().sort(),[...'abcdefghijklmnopqrstuvwxyzõäöüšž','delete','next'].sort());
+   for(const [i,[w]] of p.rows.entries()){
+    if(i>0)await act(page.locator('#letters [data-key=next]'));
+    assert.equal(await page.locator('input:focus').getAttribute('id'),'answer-'+i);
+    if(i===0)await page.locator('#answer-0').fill('');
+    for(const ch of w)await act(page.locator('#letters [data-key="'+ch+'"]'));
+    if(i===0){
+     await act(page.locator('#letters [data-key=ž]'));
+     await act(page.locator('#letters [data-key=delete]'));
+    }
+    assert.equal(await page.locator('#answer-'+i).inputValue(),w);
+   }
    await act(page.locator('#check'));
+   assert(!(await page.locator('#letters').isVisible()));
    const cells=page.locator('.cell');
    assert.equal(await cells.count(),144);assert(!(await page.locator('#word-step').isVisible()));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
