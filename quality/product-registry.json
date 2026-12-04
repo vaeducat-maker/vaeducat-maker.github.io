@@ -177,6 +177,14 @@
       "acceptance": "verified",
       "sourceContract": "quality/umardamine-acceptance.json",
       "visualAudit": "scripts/quality-umardamine-acceptance.js"
+    },
+    {
+      "id": "materials-talv-pildid",
+      "pathPrefix": "materials/talv-pildid/",
+      "category": "learning-material",
+      "acceptance": "verified",
+      "sourceContract": "quality/talv-pildid-acceptance.json",
+      "visualAudit": "scripts/quality-talv-pildid-acceptance.js"
     }
   ]
 }

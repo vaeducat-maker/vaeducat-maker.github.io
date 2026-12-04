@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "product": "materials-talv-pildid",
+  "page": "materials/talv-pildid/index.html",
+  "route": "/materials/talv-pildid/",
+  "pageSha256": "49e67bd07048d6e7aecd1ed84cce5eff99479bc59f7e253359d34d34edcfff59",
+  "approvedArtworkPdfSha256": "0385f3dd5ad03c3a075e44784708827720247b4fe276f1506d3fea6e68915fba",
+  "sourceCluesSha256": "9578f6efae3db7bffa1348a05bab52be68f642a3547906662515dc31395a8e31",
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "themes": [
+    {
+      "title": "Talveilm",
+      "cards": [
+        {
+          "word": "lumi",
+          "template": "Esimene ~ tuli maha juba novembris.",
+          "imageSha256": "9d998272a7afb2b498c39605acbdd7dbcb9a1f3905dc4fcfa237d7fcdb736455"
+        },
+        {
+          "word": "jää",
+          "template": "Järvele tekkis õhuke ~.",
+          "imageSha256": "835ffa19bc47f02c0e191e6c252c9f025427bf4d3e20f9f6ac5df8c0665cccd7"
+        },
+        {
+          "word": "tuul",
+          "template": "Külm ~ puhus vastu nägu.",
+          "imageSha256": "53b44db1be89d89a405e5bd5c3113432e77d2f9f05b92cdaff3b390d752be363"
+        },
+        {
+          "word": "tuisk",
+          "template": "~ oli nii tugev, et teed polnud nähagi.",
+          "imageSha256": "f7986258f680f01ed182f8d9ef2b37e4c1285de7f66581b92bf734a174c0739c"
+        },
+        {
+          "word": "pakane",
+          "template": "Kõva ~ tegi põsed punaseks.",
+          "imageSha256": "f9390f4acd16fa9e0931515346e74131c6966f09d6594e495eeaca2195b95dea"
+        },
+        {
+          "word": "sula",
+          "template": "~ tuli ja katuselt hakkas vett tilkuma.",
+          "imageSha256": "9f1a0a1b6ca7b67acddf18ab9c76bc71bb0ee47992e6af0525f4e48378bedb97"
+        },
+        {
+          "word": "lumehelves",
+          "template": "Üks ~ langes mu kindale.",
+          "imageSha256": "843acb40bd924109162b19357349eff06fd2abf37b5e52c1c867423e10a2ae20"
+        },
+        {
+          "word": "lumesadu",
+          "template": "Tihe ~ kestis terve öö.",
+          "imageSha256": "be62fb7b0e38896d6d887d12bb1cc51e0fc2d4dc283fe41efa40dac00dc30a8d"
+        }
+      ]
+    },
+    {
+      "title": "Talveriided",
+      "cards": [
+        {
+          "word": "müts",
+          "template": "Punane ~ vajus silmile.",
+          "imageSha256": "ffbf73676959d0650b3c2bb643f268aa7885da98282d5aa948285aa77c962c4e"
+        },
+        {
+          "word": "sall",
+          "template": "Pikk ~ jäi ukse vahele.",
+          "imageSha256": "427ea979df75a8aa3b886ca135c51963f2e4e3a9b5f1aff43425eba20a0b94bc"
+        },
+        {
+          "word": "kindad",
+          "template": "Märjad ~ kuivavad radiaatoril.",
+          "imageSha256": "fc1d73b93b6d19c4c3dec50def480809a50eb26ef562dc276f42ea797f6bf585"
+        },
+        {
+          "word": "saapad",
+          "template": "Pärast kelgutamist olid ~ lund täis.",
+          "imageSha256": "ab6c33d1a0a4a54434bc75936f561a76507385e381a45c169c00a3ba387d6b54"
+        },
+        {
+          "word": "jope",
+          "template": "Paks ~ hoidis mind õues soojas.",
+          "imageSha256": "46895d1584eba778df0a8ad243afbd21d17bcc64796d6e03a368bcbea16eade7"
+        },
+        {
+          "word": "kampsun",
+          "template": "Villane ~ torgib natuke.",
+          "imageSha256": "d55c00f018b41947ea799c800646bcd4325d2f1f1bb5002198a8da910c3988d4"
+        },
+        {
+          "word": "mantel",
+          "template": "Vanaema hall ~ on pikk ja soe.",
+          "imageSha256": "4ab2d2d068be1c5573a676c13b49198b8da722003e3908b12fbc6bd56e6eccd9"
+        },
+        {
+          "word": "sokid",
+          "template": "Õnneks olid kotis kuivad ~.",
+          "imageSha256": "4f56ef7f6fddf48f91788060f114adce286279bef790441661078df05970d6e5"
+        }
+      ]
+    },
+    {
+      "title": "Talvemängud",
+      "cards": [
+        {
+          "word": "kelk",
+          "template": "~ kihutas mäest alla!",
+          "imageSha256": "1bfaff7e6ecd429d1a42b7c507f90053d0333032f78ee840caed52d30257dd08"
+        },
+        {
+          "word": "suusk",
+          "template": "Üks ~ kadus lume sisse.",
+          "imageSha256": "5870aaccc72ddffa8f168cdb313488f4af007b39da7efec963329dcd0bd9d86f"
+        },
+        {
+          "word": "uisud",
+          "template": "Uued ~ olid natuke kitsad.",
+          "imageSha256": "57e5b1e5f398d21e692cd96cd590a0af59d5656886d0c02c4c0bdb8d141a1ba0"
+        },
+        {
+          "word": "lumememm",
+          "template": "~ sai ninaks porgandi.",
+          "imageSha256": "7cfea08dfc2a1dbb778d1862d5f93939ca2d7123cf5916d50efc8ce35526c3b8"
+        },
+        {
+          "word": "lumesõda",
+          "template": "Vahetunnis läks ~ lahti.",
+          "imageSha256": "e0ca46e6bdcfcfd3843880c8c7cf1f58822494bd341f91b0584e3ed3e128f298"
+        },
+        {
+          "word": "liumägi",
+          "template": "Pargis on pikk lumine ~.",
+          "imageSha256": "c270da05fb79ff113462b3c374c594dfc58f522808e13c90f98e574410b0c668"
+        },
+        {
+          "word": "lumepall",
+          "template": "~ lendas mulle vastu õlga.",
+          "imageSha256": "9c37997b04b43e267961b1efb88a75e150fc3ef804c9c47c91fc1798fa842a6b"
+        },
+        {
+          "word": "võistlus",
+          "template": "~ algab siis, kui kohtunik annab märku.",
+          "imageSha256": "791d02b0c65cb668049d54637f2b3f0d7dc856c9758bfc96aba77a77e476c329"
+        }
+      ]
+    },
+    {
+      "title": "Mets talvel",
+      "cards": [
+        {
+          "word": "kuusk",
+          "template": "~ oli ka keset talve roheline.",
+          "imageSha256": "3beffa5685ba2ba3c35bcdc6cd6346933e141f00ae4634db76169bb6b956edf6"
+        },
+        {
+          "word": "rebane",
+          "template": "Öösel jooksis ~ üle lumise tee.",
+          "imageSha256": "1f384eed23d57b3591b9061bbca6e71dfb0433021332dd457d1e25abdb74cc08"
+        },
+        {
+          "word": "põder",
+          "template": "Noor ~ sõi puuoksi.",
+          "imageSha256": "1d8b2f7a98d484e06da86292de3a69748951e8d8023e9f9da1ff83856f678598"
+        },
+        {
+          "word": "karu",
+          "template": "Talvel magab ~ oma pesas.",
+          "imageSha256": "0ac2cca2e0b3df8fa737d169b15e743d7467ae5f0b185e5f6243e423f65fdca2"
+        },
+        {
+          "word": "orav",
+          "template": "~ hüppas ühelt oksalt teisele.",
+          "imageSha256": "9f3406473260094fec457380e51fe363865e7063bea420e0959b0b4a91ed90bf"
+        },
+        {
+          "word": "jänes",
+          "template": "Valge ~ kadus põõsa taha.",
+          "imageSha256": "2360fb3fd6e07f3f939fa4908e5fe03afb3644d3828aa21d1df5e690ea6f0789"
+        },
+        {
+          "word": "metskits",
+          "template": "~ seisis lume sees ja kuulatas.",
+          "imageSha256": "2183d8f331772da2de1c0fee1cc4ca512e715f3b99e81aae604d5e1ee2f3e2b2"
+        },
+        {
+          "word": "käbi",
+          "template": "~ kukkus otse lumme.",
+          "imageSha256": "2fa4653c142c58b2d244c339c2ae50ffc7d50ce4579c5af792f918101508d223"
+        }
+      ]
+    },
+    {
+      "title": "Linnud talvel",
+      "cards": [
+        {
+          "word": "tihane",
+          "template": "~ võttis ühe seemne ja lendas minema.",
+          "imageSha256": "08760bd1e20e4170e12cda10d8118c86fe9838801d30b749e7228600b81772fd"
+        },
+        {
+          "word": "leevike",
+          "template": "Punase rinnaga ~ istus oksal.",
+          "imageSha256": "2c0c04407c7ea47c42696e36ff2c74df748f227c2c34dd89f15512d5075316a9"
+        },
+        {
+          "word": "varblane",
+          "template": "~ otsis lume seest teri.",
+          "imageSha256": "f0e893df77d5f6c51f7c195e3d6ec2a42863f888b76dd28b1ca7c76b805c4d8c"
+        },
+        {
+          "word": "vares",
+          "template": "Aia peal kraaksus ~.",
+          "imageSha256": "4835a4cd1eea17e4aeff9e303badf68dbe1adf59237d9f7d1e14da25e7611c54"
+        },
+        {
+          "word": "harakas",
+          "template": "Pika sabaga ~ hüppas aia peale.",
+          "imageSha256": "e43a3e3010ed761c4e2733c8af1f61a8d9c7deffddf119d93ecc126f36cf74fe"
+        },
+        {
+          "word": "sulg",
+          "template": "Lume peal vedeles hall ~.",
+          "imageSha256": "41eb513a5331abcff37bea8561d83250e20a4ee6baf1e159ad795a89396d655f"
+        },
+        {
+          "word": "nokk",
+          "template": "Linnu ~ oli lumest märg.",
+          "imageSha256": "52f57e99e2dee22ee10b2b32f3c8fd1e61f65bb93b626d97030f5c9df7d836cc"
+        },
+        {
+          "word": "söögimaja",
+          "template": "Aias ripub lindude ~.",
+          "imageSha256": "ffd9d939f05bb110cdda5913f6526bf56e8bc8b87a159fdd9552ee073f0caf64"
+        }
+      ]
+    },
+    {
+      "title": "Jõuluõhtu",
+      "cards": [
+        {
+          "word": "jõulud",
+          "template": "Sel aastal on ~ jälle vanaema juures.",
+          "imageSha256": "5415b269d5e0c35ebe8942ef473ecebc50c4a5b9bb63a095a318f237ab292125"
+        },
+        {
+          "word": "kingitus",
+          "template": "Kuuse all ootab väike ~.",
+          "imageSha256": "dccc739f0a0793e6204e36ac38a9ea461347abeff324f3dce00cd71ffefae345"
+        },
+        {
+          "word": "piparkook",
+          "template": "Tähekujuline ~ murdus pooleks.",
+          "imageSha256": "a53a639a96c1dd93179c5d4e2ea6d8b3c464cf5482196f46b66bae20bc2870d2"
+        },
+        {
+          "word": "päkapikk",
+          "template": "~ jättis öösel sussi sisse kommi.",
+          "imageSha256": "eea69cb3f23a91bdc40262937a6ac165b947af7c80e73a8b3529f84cd7e66e33"
+        },
+        {
+          "word": "jõuluvana",
+          "template": "~ koputas kolm korda uksele.",
+          "imageSha256": "340fa7d71ae93b5470d907bfe73beb01d076d63fb1e2a6bdb9a4537ca08032cf"
+        },
+        {
+          "word": "küünal",
+          "template": "Aknal põles üks ~.",
+          "imageSha256": "9c723b42a40b4f17d7d49a20dee7abe9f1eb30629b8d733ae0407eed881b0bb8"
+        },
+        {
+          "word": "jõuluehe",
+          "template": "Üks ~ kukkus kuuse küljest maha.",
+          "imageSha256": "4eac32d1062af3245b3cd6a549cc6a1507a44f2bec62e98739443b25b37107e7"
+        },
+        {
+          "word": "jõululaul",
+          "template": "Raadiost tuli tuttav ~.",
+          "imageSha256": "06445fc14a7c2deb2b3549f234369b761320d9852e75bd95213231ec54af6fc6"
+        }
+      ]
+    },
+    {
+      "title": "Soe tuba",
+      "cards": [
+        {
+          "word": "ahi",
+          "template": "~ oli hommikul veel soe.",
+          "imageSha256": "f5cc2aa23250edc59f5b37cd6dc73aec84b2007e0b73bbf361926b374f844b98"
+        },
+        {
+          "word": "elutuba",
+          "template": "Kui kuusk välja viidi, tundus ~ suurem.",
+          "imageSha256": "61dc24811cf68765c305ee4244d78ea4f170aa0c0a12ec98f8a388ec2d035a8d"
+        },
+        {
+          "word": "lamp",
+          "template": "Tugitooli kõrval põleb ~.",
+          "imageSha256": "f2822e2ff452319bf847a1a83bff5d0c504c9e4b17756ecd27625fec4a681cd3"
+        },
+        {
+          "word": "suss",
+          "template": "Üks ~ oli voodi all.",
+          "imageSha256": "40d2a127455dcb9502543ebb73c3c51470ec2aacdbf825f00d5d7d806f1a9f53"
+        },
+        {
+          "word": "tekk",
+          "template": "Pehme ~ ulatus varvasteni.",
+          "imageSha256": "4a4ad4d02dc21e52ee5ff581be2e89cb8753b2d94aa37a9f38b8a51d59512a72"
+        },
+        {
+          "word": "vaip",
+          "template": "~ on paljaste jalgade all mõnusalt soe.",
+          "imageSha256": "6ddf954ea83d78c94efa8ec1804f4dfed73d64bee6a46f65467ee255f5abd1f6"
+        },
+        {
+          "word": "kamin",
+          "template": "~ andis tuppa sooja.",
+          "imageSha256": "7b1cb5e23609339f729be1e9a12aa6b035ba3197b47f6894c16efff3b0dcc27c"
+        },
+        {
+          "word": "diivan",
+          "template": "~ on patju täis.",
+          "imageSha256": "bd95a7bfdfce62f38b4b251a98e0f2910380aac3d0c9a5d0de3df1f107b751ad"
+        }
+      ]
+    },
+    {
+      "title": "Talvised maitsed",
+      "cards": [
+        {
+          "word": "moos",
+          "template": "Saia peal oli punane ~.",
+          "imageSha256": "737bc9a6182d916f7f2a29895a9238e8a08ebcabefb02681051d792a953d92a5"
+        },
+        {
+          "word": "mesi",
+          "template": "Paks ~ tilkus aeglaselt lusikalt.",
+          "imageSha256": "2b5000eeb11d23ecfc0f4bcc4e6be2da6d023745f2fcbf7154cf972336fb2416"
+        },
+        {
+          "word": "kakao",
+          "template": "Pärast kelgusõitu maitses ~ hästi.",
+          "imageSha256": "31eb4b47520825ba84bc5dc93d6027d72bf8dcb4c84046e07d6a9b537b1a3eaa"
+        },
+        {
+          "word": "pannkook",
+          "template": "Esimene ~ läks keerates katki.",
+          "imageSha256": "70f132498434b276f16e89ba065c7b95249ca25f136bde6afa094baf6bbcf975"
+        },
+        {
+          "word": "mandariin",
+          "template": "~ oli magus ja mahlane.",
+          "imageSha256": "775a09c1808b834071ef0bfb2c11bcb4f165cbfbe219eb13733885fbe935d1d0"
+        },
+        {
+          "word": "kaneel",
+          "template": "~ andis õunakoogile hea lõhna.",
+          "imageSha256": "7becf51fd78655f9951e65c6ff3c6b384cf8ffd77c6a48d884fcf757d4a1761b"
+        },
+        {
+          "word": "supp",
+          "template": "~ oli nii kuum, et pidin peale puhuma.",
+          "imageSha256": "b8b592adc8794295bc215114bb3c45f2e0b0325d2390b21a10bd0e40c0f681e5"
+        },
+        {
+          "word": "pähkel",
+          "template": "Üks ~ veeres laualt põrandale.",
+          "imageSha256": "c4ef68a74db73e0816377ac3d629731e9871b632250933b8280d937ecf71879a"
+        }
+      ]
+    },
+    {
+      "title": "Jäljed lumes",
+      "cards": [
+        {
+          "word": "saapajälg",
+          "template": "Otse ukse ees oli suur ~.",
+          "imageSha256": "1157f7e58c048b6959b89bd3b56b37c9ae3b10e29731ab059d525c2e5d406d59"
+        },
+        {
+          "word": "käpp",
+          "template": "Rebase ~ vajus sügavale lumme.",
+          "imageSha256": "96cd6ef9337a0aadb2bed22482e63deb0e160cf437aae5589814f2c6a0e66c2e"
+        },
+        {
+          "word": "samm",
+          "template": "Sügavas lumes oli iga ~ raske.",
+          "imageSha256": "b7d0b546a1599475c374f0245e2d47caf31aab9df915665e9339b7ba2ca054bd"
+        },
+        {
+          "word": "rada",
+          "template": "Rebase ~ viis otse põõsa alla.",
+          "imageSha256": "4f7ff67ae9d496e8daf2aa57a85c9ac89b80553fc7e4416989629b6c0215405f"
+        },
+        {
+          "word": "auk",
+          "template": "Lumme jäi sügav ~, kui jalg sisse vajus.",
+          "imageSha256": "86e7875e2cbbf99b591c1b792ca52a2d876b9ca8cebf3586b7bfaab658f635a4"
+        },
+        {
+          "word": "tald",
+          "template": "Lumine ~ libises siledal kivil.",
+          "imageSha256": "658a0e549aa7b7c4ae8ee52cbd7d3f0e7b174638a4a8a2868953cabcaf764770"
+        },
+        {
+          "word": "muster",
+          "template": "Lumme jäi sakiline ~.",
+          "imageSha256": "fdd04156dd0b2d00df9d482900b1e8ab1f375434791d4aa007a8c2411d99e76d"
+        },
+        {
+          "word": "suund",
+          "template": "Aia juures muutus jälgede ~.",
+          "imageSha256": "ed211cd4db8a35ec30672a86582651603c9fd9907f16f3532006fd2082b29846"
+        }
+      ]
+    },
+    {
+      "title": "Talvehommik linnas",
+      "cards": [
+        {
+          "word": "bussipeatus",
+          "template": "Läbi lumesaju paistis ~.",
+          "imageSha256": "cd8f718a4276f41c3b440cc42f0c3c8b6adb3f63eb4b0785cbec3aa04309bb7c"
+        },
+        {
+          "word": "tramm",
+          "template": "Nurga tagant ilmus ~.",
+          "imageSha256": "aa8a556d3a6664dba368d6d0819d4b96c5ed09c1360a1dfeca46c9818abbec02"
+        },
+        {
+          "word": "kõnnitee",
+          "template": "~ oli hommikul libe.",
+          "imageSha256": "3b6313e11bd19ab74619f4be98c7bc41f1d119e786f2e1a893ba28d47cf67d16"
+        },
+        {
+          "word": "foor",
+          "template": "~ läks roheliseks, aga buss ei liikunud.",
+          "imageSha256": "5992df18fa33b56a8473238e0b9b4217ce0e2509bfc38306ffe5f14eaa2931a0"
+        },
+        {
+          "word": "lumelabidas",
+          "template": "~ seisis trepi kõrval.",
+          "imageSha256": "a908d172567e9767d77bf80b3a5fe0e391cf4fd6cd4d27203ff78614ec5ed7a1"
+        },
+        {
+          "word": "sahk",
+          "template": "Suur ~ lükkas lume tee äärde.",
+          "imageSha256": "910463af85314ac01faf62d02dd82a5ba12122b6b83aa8a6e23944dc002741cc"
+        },
+        {
+          "word": "lumevall",
+          "template": "~ oli poisist kõrgem.",
+          "imageSha256": "23d0aafa14b5b8fa60124d638e921f921299b12d4e4e7990d683d2292da52f1a"
+        },
+        {
+          "word": "ristmik",
+          "template": "Suur ~ oli hommikuks lumest puhas.",
+          "imageSha256": "4a388f535b03a3ff832d5d941f036cf89dd63d8da6a028ab07f48892852ad4bd"
+        }
+      ]
+    }
+  ]
+}
