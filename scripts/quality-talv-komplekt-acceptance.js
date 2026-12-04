@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // TALV_KOMPLEKT_EESTI_KEEL: the published teacher kit, not the locked learner or presentation surfaces.
-const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const os=require('node:os'), cp=require('node:child_process'), fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'), page='materials/talv-sonasalat-komplekt/index.html';
 const prefix='/'+path.posix.dirname(page)+'/', c=require('../quality/talv-komplekt-acceptance.json');
 const read=f=>fs.readFileSync(path.join(root,f));
@@ -18,8 +18,26 @@ assert.equal(kit[0].page,prefix);
 assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.keys(c.printPages).sort());
 
 (async()=>{
+ // Cloudflare adds Riimikaardid after the normal whitelist build.
+ // Audit that actual late-stage output, not merely the source catalogue.
+ const late=fs.mkdtempSync(path.join(os.tmpdir(),'talv-public-catalog-'));
+ let publicCatalog;
+ try{
+  fs.mkdirSync(path.join(late,'scripts'));
+  fs.mkdirSync(path.join(late,'dist/materials'),{recursive:true});
+  for(const file of ['materials/index.html','index.html','home-refresh.js']){
+   fs.copyFileSync(path.join(root,file),path.join(late,'dist',file));
+  }
+  fs.copyFileSync(path.join(root,'scripts/publish-riimikaardid.js'),path.join(late,'scripts/publish-riimikaardid.js'));
+  cp.execFileSync(process.execPath,[path.join(late,'scripts/publish-riimikaardid.js')]);
+  publicCatalog=fs.readFileSync(path.join(late,'dist/materials/index.html'));
+  for(const file of ['index.html','home-refresh.js']){
+   assert(!fs.readFileSync(path.join(late,'dist',file),'utf8').includes(prefix));
+  }
+ }finally{fs.rmSync(late,{recursive:true,force:true})}
  const server=http.createServer((req,res)=>{
   const u=new URL(req.url,'http://127.0.0.1');
+  if(u.pathname==='/materials/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(publicCatalog);return}
   let file=path.resolve(root,'.'+decodeURIComponent(u.pathname));
   if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(404).end();return}
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
@@ -41,6 +59,7 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
    const card=p.locator('#eesti-keel .category-material-grid > article').first();
    assert.equal(await card.locator('h3').textContent(),'Sõnasalat: Talv');assert.match(await card.textContent(),/TASUTA/);
    assert.equal(await p.locator('#sonasalat-talv-komplekt').count(),1);
+   assert.equal(await p.locator('#eesti-keel .category-material-grid > article').nth(1).locator('h3').textContent(),'Riimikaardid');
    await card.getByRole('link',{name:/Vaata materjali/}).click();
    assert.equal(new URL(p.url()).pathname,prefix);
    assert.equal(await p.locator('main h1').textContent(),'Sõnasalat: Talv');
