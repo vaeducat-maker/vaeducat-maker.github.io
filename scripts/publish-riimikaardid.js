@@ -23,7 +23,19 @@ function write(relativePath, content) {
     const anchor = '<div class="material-grid category-material-grid">';
     if (!html.includes(anchor)) throw new Error('Riimikaardid catalogue anchor not found');
     const card = `<article class="material-tile catalog-tile" data-edukass-riimikaardid><a class="catalog-image-link" href="riimid-preview/"><img src="riimid-preview/files/riimikaardid-preview.jpg" alt="Riimikaardid — 18 pildikaarti riimuvate sõnade ja sõnavara harjutamiseks"></a><div class="material-tile-body"><div class="meta">EESTI KEEL · ONLINE + PRINDITAV · TASUTA</div><h3>Riimikaardid</h3><p>18 pildikaarti, millega harjutada riimuvaid sõnu, kinnistada sõnavara ja õppida mänguliselt.</p><a class="text-link" href="riimid-preview/">Vaata materjali →</a></div></article>`;
-    html = html.replace(anchor, `${anchor}${card}`);
+    // An explicitly promoted first tile in Eesti keel keeps its position.
+    // The fallback preserves Riimikaardid's original insertion on older catalogues.
+    const approvedFirst = 'id="sonasalat-talv-komplekt">';
+    const gridStart = html.indexOf(anchor) + anchor.length;
+    const firstArticle = html.slice(gridStart).match(/^\s*<article\b[^>]*>/);
+    if (firstArticle && firstArticle[0].includes(approvedFirst)) {
+      const firstEnd = html.indexOf('</article>', gridStart + firstArticle[0].length);
+      if (firstEnd === -1) throw new Error('Talv catalogue tile is missing its closing tag');
+      const insertion = firstEnd + '</article>'.length;
+      html = html.slice(0, insertion) + card + html.slice(insertion);
+    } else {
+      html = html.slice(0, gridStart) + card + html.slice(gridStart);
+    }
     write(file, html);
   }
 }

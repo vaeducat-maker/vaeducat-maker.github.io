@@ -11,9 +11,20 @@
   <script async src="https://plausible.io/js/pa-3mkwYCn93BZZKvx5orDK8.js"></script>
   <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
   <style>
-    .talv-hero{align-items:center;margin-bottom:clamp(28px,5vw,58px)}
-    .talv-hero .material-preview img{display:block;width:100%;height:auto;border-radius:20px}
-    .talv-hero .info-panel{border-color:#dbe7f2}
+    .talv-hero{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(17px,3vw,34px);align-items:center;margin-bottom:clamp(28px,5vw,54px);max-width:100%}
+    .talv-hero .info-panel{border-color:#dbe7f2;padding:clamp(19px,3vw,33px);min-width:0}
+    .talv-hero h1{margin:.16em 0 .36em}
+    .talv-hero .info-panel p{margin-block:0 .72em}
+    .talv-media{--media-height:clamp(260px,29vw,375px);display:grid;grid-template-columns:auto auto;justify-content:center;align-items:start;gap:clamp(10px,2vw,24px);padding:clamp(10px,2vw,21px);background:#102945;color:#fff;border:1px solid #264d72;border-radius:22px;min-width:0}
+    .talv-media figure{margin:0;min-width:0;text-align:center}
+    .talv-media video,.talv-media img{display:block;max-width:100%;height:var(--media-height);border:1px solid #5b7d9a;border-radius:13px;background:#102945;object-fit:contain}
+    .talv-media video{width:calc(var(--media-height)*.5625)}
+    .talv-media img{width:calc(var(--media-height)*.8)}
+    .talv-media figcaption{font-size:.92rem;font-weight:650;margin-top:8px;line-height:1.28}
+    .talv-media a{display:block;color:#fff;text-decoration:underline;text-underline-offset:.19em}
+    .talv-media a:focus-visible,.talv-media video:focus-visible{outline:3px solid #f5cb83;outline-offset:3px}
+    @media(max-width:980px){.talv-hero{grid-template-columns:minmax(0,1fr)}.talv-media{--media-height:clamp(145px,calc((100vw - 72px)/1.3625),390px)}}
+    @media(max-width:500px){.talv-hero{gap:12px}.talv-hero .info-panel{padding:14px 16px}.talv-hero h1{font-size:clamp(1.7rem,8vw,2.4rem)}.talv-hero .hero-summary{margin:0}.talv-hero .talv-jump{margin-top:11px;gap:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.talv-hero .talv-jump .button{width:100%;padding:8px 7px;text-align:center;font-size:.81rem;min-height:44px}.talv-media{gap:8px;padding:8px}.talv-media figcaption{font-size:.83rem}}
     .talv-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
     .talv-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:18px 34px}
     .talv-option{background:#fff;border:1px solid #d5e4ef;border-radius:20px;padding:clamp(17px,3vw,27px);min-width:0}
@@ -42,14 +53,22 @@
   <div class="container">
     <div class="breadcrumbs"><a href="../../">Avaleht</a> → <a href="../">Materjalid</a> → <a href="../#eesti-keel">Eesti keel</a> → Sõnasalat: Talv</div>
     <div class="material-layout talv-hero">
-      <div class="material-preview"><img src="eelvaade.webp" width="960" height="640" alt="Talvine Sõnasalat: laps püüab lumes helbeid"></div>
       <article class="info-panel">
         <div class="meta">EESTI KEEL · TASUTA</div>
         <h1>Sõnasalat: Talv</h1>
-        <p>10 talvist teemat ja 80 sõna. Õpilane paneb lauses segamini läinud tähed õigesse järjekorda ning leiab sõna ruudustikust.</p>
-        <p>Samu sõnu ja lauseid saab harjutada paberil, pildikaartidega, tahvlil või veebis.</p>
+        <p class="hero-summary">10 talvist teemat ja 80 sõna. Üks komplekt, neli võimalust: töölehed, pildikaardid, tahvlivaade ja veebimäng.</p>
         <div class="talv-jump"><a class="button primary" href="#kasutusviisid">Vaata materjale</a><a class="button secondary" href="../talv-sonasalat/">Ava veebimäng</a></div>
       </article>
+      <section class="talv-media" aria-label="Komplekti ülevaade">
+        <figure>
+          <video controls playsinline preload="none" width="1080" height="1920" poster="reel-kaader.webp" aria-label="Sõnasalat: Talv, nelja kasutusviisi tutvustav video"><source src="ulevaade.mp4" type="video/mp4"><a href="ulevaade.mp4">Vaata tutvustavat videot</a></video>
+          <figcaption>Tutvustav video · 28 sek</figcaption>
+        </figure>
+        <figure>
+          <a href="plakat.jpg" target="_blank" rel="noopener" aria-label="Ava plakat suurelt uuel vahelehel"><img src="plakat.jpg" width="1080" height="1350" decoding="async" alt="Sõnasalat: Talv. Töölehed, pildikaardid, tahvlivaade ja veebimäng."></a>
+          <figcaption><a href="plakat.jpg" target="_blank" rel="noopener">Vaata plakatit suurelt</a></figcaption>
+        </figure>
+      </section>
     </div>
     <section aria-labelledby="kasutusviisid">
       <h2 id="kasutusviisid">Neli võimalust tunnis kasutamiseks</h2>
