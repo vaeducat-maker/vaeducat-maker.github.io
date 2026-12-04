@@ -111,6 +111,44 @@ async function audit(){
    assert.deepEqual(errors,[]);
    await ctx.close();
   }
+  const awardContext=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  const awardPage=await awardContext.newPage();
+  const seed={lastTheme:10};
+  for(const p of puzzles)seed[p.num]={values:p.rows.map(([w])=>w),found:p.rows.map(([w])=>w)};
+  const missing=seed[10].found.pop();
+  await awardPage.addInitScript(saved=>{
+   if(!sessionStorage.getItem('award-fixture-saved')){
+    localStorage.setItem('edukass-sonasalat-talv-elav-v1',JSON.stringify(saved));
+    sessionStorage.setItem('award-fixture-saved','yes');
+   }
+  },seed);
+  await awardPage.goto('http://127.0.0.1:'+server.address().port+contract.route);
+  assert.equal(await awardPage.locator('#theme').textContent(),puzzles[9].name);
+  assert.equal(await awardPage.locator('#progress').textContent(),'9 / 10 tehtud');
+  assert(!(await awardPage.locator('#award-open').isVisible()));
+  const [r,c,d]=puzzles[9].key[missing], a=r*n+c;
+  const cells=awardPage.locator('.cell');
+  await cells.nth(a).tap();
+  await cells.nth(a+(missing.length-1)*(d?n:1)).tap();
+  await awardPage.locator('#award-dialog[open]').waitFor();
+  assert.equal(await awardPage.locator('.medal-count').textContent(),'10 / 10');
+  assert.equal(await awardPage.locator('#award-dialog #snow span').count(),30);
+  await awardPage.getByRole('button',{name:'Sulge'}).tap();
+  await awardPage.reload();
+  await awardPage.locator('#award-open').tap();
+  assert(await awardPage.locator('#award-dialog[open]').isVisible());
+  await awardPage.screenshot({path:path.join(evidence,'talv-sonasalat-diploma-390x844.png')});
+  await awardPage.getByRole('button',{name:'Sulge'}).tap();
+  await awardPage.locator('#reset-open').tap();
+  await awardPage.getByRole('button',{name:'Loobu'}).tap();
+  assert.equal(await awardPage.locator('#progress').textContent(),'10 / 10 tehtud');
+  await awardPage.locator('#reset-open').tap();
+  await awardPage.getByRole('button',{name:'Kustuta edenemine'}).tap();
+  await awardPage.getByText('0 / 10 tehtud',{exact:true}).waitFor();
+  assert(!(await awardPage.locator('#award-open').isVisible()));
+  await awardPage.reload();
+  assert.equal(await awardPage.locator('#progress').textContent(),'0 / 10 tehtud');
+  await awardContext.close();
   console.log('PASS student Sõnasalat: 10 themes, 80 unique answers, 3 viewports, mobile touch, 2-stage solving and progress persistence');
  } finally {
   if(browser) await browser.close();
