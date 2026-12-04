@@ -42,7 +42,7 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
   if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(404).end();return}
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
   if(!fs.existsSync(file)){res.writeHead(404).end();return}
-  const ext=path.extname(file), ct={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.pdf':'application/pdf'};
+  const ext=path.extname(file), ct={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.pdf':'application/pdf','.jpg':'image/jpeg','.mp4':'video/mp4'};
   res.writeHead(200,{'Content-Type':ct[ext]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -65,7 +65,17 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
    assert.equal(await p.locator('main h1').textContent(),'Sõnasalat: Talv');
    assert.match(await p.locator('.talv-hero .meta').textContent(),/TASUTA/);
    assert.deepEqual(await p.locator('.talv-option h3').allTextContents(),['Töölehed','Pildikaardid','Tahvlivaade','Veebimäng']);
-   assert(await p.locator('.talv-hero img').evaluate(async n=>{await n.decode();return n.naturalWidth===960}));
+   const photo=p.locator('.talv-media img'),video=p.locator('.talv-media video');
+   assert(await photo.evaluate(async n=>{await n.decode();return n.naturalWidth===1080&&n.naturalHeight===1350}));
+   assert(await video.evaluate(v=>v.controls&&v.playsInline&&!v.autoplay&&v.getBoundingClientRect().bottom<=innerHeight));
+   assert(await photo.evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
+   assert.equal(await video.locator('source').getAttribute('src'),'ulevaade.mp4');
+   const [posterTab]=await Promise.all([p.context().waitForEvent('page'),p.getByRole('link',{name:'Vaata plakatit suurelt'}).click()]);
+   await posterTab.waitForLoadState();assert(new URL(posterTab.url()).pathname.endsWith('/plakat.jpg'));await posterTab.close();
+   const mp4=await p.request.get(local+prefix+'ulevaade.mp4');
+   assert.equal(mp4.headers()['content-type'],'video/mp4');
+   assert.equal(sha(await mp4.body()),c.assets[prefix.slice(1)+'ulevaade.mp4']);
+   await p.screenshot({path:path.join(evidence,'talv-komplekt-hero-'+width+'.png')});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
    await p.getByRole('link',{name:'Vaata materjale'}).click();assert.equal(new URL(p.url()).hash,'#kasutusviisid');
    await p.screenshot({path:path.join(evidence,'talv-komplekt-'+width+'.png'),fullPage:true});
