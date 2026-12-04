@@ -31,9 +31,10 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
   fs.copyFileSync(path.join(root,'scripts/publish-riimikaardid.js'),path.join(late,'scripts/publish-riimikaardid.js'));
   cp.execFileSync(process.execPath,[path.join(late,'scripts/publish-riimikaardid.js')]);
   publicCatalog=fs.readFileSync(path.join(late,'dist/materials/index.html'));
-  for(const file of ['index.html','home-refresh.js']){
-   assert(!fs.readFileSync(path.join(late,'dist',file),'utf8').includes(prefix));
-  }
+  const home=fs.readFileSync(path.join(late,'dist/index.html'),'utf8');
+  assert(home.includes('data-edukass-curated-uus'));
+  assert(home.includes(prefix+'plakat.jpg?v=hele'));
+  assert(home.includes('home-refresh.js?v=talv-uus-1'),'Cloudflare must preserve the curated release version');
  }finally{fs.rmSync(late,{recursive:true,force:true})}
  const server=http.createServer((req,res)=>{
   const u=new URL(req.url,'http://127.0.0.1');

@@ -40,8 +40,11 @@ function write(relativePath, content) {
   }
 }
 
-// Put Riimikaardid first in the homepage “Värskelt lisatud” section.
+// Preserve curated homepage releases; patch only the older dynamic homepage.
 {
+  const indexFile = 'index.html';
+  let html = read(indexFile);
+  if (!html.includes('data-edukass-curated-uus')) {
   const file = 'home-refresh.js';
   let js = read(file);
   if (!js.includes('data-edukass-riimikaardid')) {
@@ -49,10 +52,9 @@ function write(relativePath, content) {
     write(file, js);
   }
 
-  const indexFile = 'index.html';
-  let html = read(indexFile);
   html = html.replace(/home-refresh\.js\?v=\d+/, 'home-refresh.js?v=117');
   write(indexFile, html);
+  }
 }
 
 console.log('Riimikaardid published in Materials and Värskelt lisatud.');

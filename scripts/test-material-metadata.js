@@ -22,28 +22,28 @@ assert.ok(
   'Changing the permanent QR URL must be rejected.'
 );
 
-const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const staleHomepage = homepage.replace(
-  'EESTI KEEL · TASUTA',
-  'EESTI KEEL · A2 · 9–11 AASTAT · TASUTA'
+const catalogue = fs.readFileSync(path.join(root, 'materials/index.html'), 'utf8');
+const staleCatalogue = catalogue.replace(
+  /(<[^>]+data-material-id="metsloomad"[^>]+data-material-field="meta"[^>]*>)[^<]+/,
+  '$1EESTI KEEL · A2 · 9–11 AASTAT · TASUTA'
 );
-assert.notEqual(staleHomepage, homepage, 'The stale-metadata fixture must alter the homepage.');
+assert.notEqual(staleCatalogue, catalogue, 'The fixture must alter the published Metsloomad metadata.');
 result = validateMaterialMetadata(catalog, {
   rootDirectory: root,
-  fileContents: new Map([['index.html', staleHomepage]])
+  fileContents: new Map([['materials/index.html', staleCatalogue]])
 });
 assert.ok(
-  result.errors.some(error => error.includes('index.html') && error.includes('не синхронизированы')),
+  result.errors.some(error => error.includes('materials/index.html') && error.includes('не синхронизированы')),
   'A stale public value must be rejected.'
 );
 
-const missingFieldHomepage = homepage.replace(
-  'data-material-field="meta"',
-  'data-material-field="legacy-meta"'
+const missingField = catalogue.replace(
+  /data-material-id="metsloomad" data-material-field="meta"/,
+  'data-material-id="metsloomad" data-material-field="legacy-meta"'
 );
 result = validateMaterialMetadata(catalog, {
   rootDirectory: root,
-  fileContents: new Map([['index.html', missingFieldHomepage]])
+  fileContents: new Map([['materials/index.html', missingField]])
 });
 assert.ok(
   result.errors.some(error => error.includes('отсутствует поле metsloomad.meta')),

@@ -100,7 +100,7 @@
 })();
 
 (() => {
-  const grid = document.querySelector('.home-new-grid');
+  const grid = document.querySelector('.home-new-grid:not([data-edukass-curated-uus])');
   if (!grid || grid.querySelector('[data-edukass-minu-suvi]')) return;
 
   const card = document.createElement('article');
@@ -125,7 +125,7 @@
 })();
 
 (() => {
-  const grid = document.querySelector('.home-new-grid');
+  const grid = document.querySelector('.home-new-grid:not([data-edukass-curated-uus])');
   if (!grid || grid.querySelector('[data-edukass-hommikulood]')) return;
 
   const card = document.createElement('article');
@@ -154,7 +154,7 @@
  * - when a sixth card appears, the oldest card at the bottom drops out automatically.
  */
 (() => {
-  const grid = document.querySelector('.home-new-grid');
+  const grid = document.querySelector('.home-new-grid:not([data-edukass-curated-uus])');
   if (!grid) return;
   const cards = [...grid.querySelectorAll(':scope > .home-new-card')];
   cards.slice(5).forEach(card => card.remove());
