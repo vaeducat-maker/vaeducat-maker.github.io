@@ -37,6 +37,17 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 .feedback:empty{display:none}.letters{margin:.65rem 0}.letters button{min-width:2.35rem;min-height:2.65rem}.spot{display:none}.bottom{padding:.75rem 0}.board{max-width:26rem}.reward-next{margin-top:.5rem}
 @media(max-width:36rem){main{width:calc(100% - .8rem)}.bar{margin:.55rem 0 .5rem}.hero img{max-height:4.7rem}.hero h2{margin:.15rem 0 0}.topics{padding:.35rem .65rem}.work{padding:.6rem .48rem .7rem}.item{grid-template-columns:minmax(0,1fr) clamp(6.7rem,35%,9rem)}.board{width:100%}.kicker{display:none}}
 @media(max-width:22rem){.item{grid-template-columns:minmax(0,1fr)}.field{margin-left:1.55rem}.field input{width:min(100%,13rem)}.cell{font-size:.84rem}}
+
+/* The keypad stays within reach while scrolling through the answers. */
+.card{overflow:visible;overflow:clip}
+.item.active input:not([readonly]){outline:2px solid #226f98;outline-offset:1px}
+#letters.letters{position:sticky;bottom:0;z-index:4;display:grid;gap:.22rem;padding:.38rem .25rem max(.38rem,env(safe-area-inset-bottom));margin:.3rem 0 .65rem;background:#edf5fa;border:1px solid #a7c3d3;border-radius:.72rem;box-shadow:0 -4px 16px #173a5815;touch-action:manipulation}
+.kbd-row{display:flex;justify-content:center;gap:.17rem}
+#letters button{flex:1 1 0;max-width:3.35rem;min-width:0;min-height:2.55rem;padding:0;line-height:1;font-size:1rem;background:#fff;color:var(--ink);touch-action:manipulation}
+#letters button.accent{background:#e2eef7}
+#letters button.key-action{flex-grow:1.55;max-width:5rem;background:var(--navy);color:#fff}
+#letters button:active{background:#bfdae9;color:var(--ink)}
+.field input{scroll-margin-block:4.7rem 12rem}
 </style>
 </head>
 <body><main>
@@ -46,7 +57,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,sele
 <div class="topics"><label for="topics">Teema</label><select id="topics"></select></div>
 <div class="work">
 <section class="pane" id="word-step" aria-labelledby="first"><div class="banner"><h3 id="first">1. Taasta sõnad</h3><p>Pane lillad tähed õigesse järjekorda.</p></div>
-<form id="form"><div class="letters" id="letters" role="group" aria-label="Eesti tähed"></div><ol class="list" id="clues"></ol><button class="action" id="check">Kontrolli sõnu</button></form>
+<form id="form"><ol class="list" id="clues"></ol><div class="letters" id="letters" role="group" aria-label="Eesti klaviatuur"></div><button class="action" id="check">Kontrolli sõnu</button></form>
 <p class="feedback" id="feedback" role="status"></p></section>
 <section class="pane" id="second" aria-labelledby="find"><div class="banner"><h3 id="find" tabindex="-1">2. Leia sõnad</h3><p id="instructions">Puuduta sõna esimest ja viimast tähte. Suund: → või ↓.</p></div>
 <div id="play"></div><p id="gridstatus" class="feedback" role="status"></p><button id="recap" type="button" aria-expanded="false" aria-controls="word-step">Näita lauseid</button></section>
@@ -87,10 +98,14 @@ function renderClues(){
   const scrambled=document.createElement('span');scrambled.className='scramble';scrambled.textContent=pre?anagram:anagram[0].toLocaleUpperCase('et')+anagram.slice(1);
   label.append(num,' ',pre,scrambled,post);
   const field=document.createElement('div');field.className='field';
-  const input=document.createElement('input');input.id=label.htmlFor;input.type='text';input.autocomplete='off';input.autocapitalize='none';input.spellcheck=false;input.maxLength=24;input.value=state.values[i]||'';
+  const input=document.createElement('input');input.id=label.htmlFor;input.type='text';input.autocomplete='off';input.autocapitalize='none';input.inputMode='none';input.spellcheck=false;input.maxLength=24;input.value=state.values[i]||'';
   const flag=document.createElement('span');flag.className='flag';flag.setAttribute('aria-hidden','true');
   if(locked){input.readOnly=true;flag.textContent='✓'}
-  input.addEventListener('focus',()=>lastField=input);
+  input.addEventListener('focus',()=>{
+   lastField=input;
+   $('clues').querySelector('.item.active')?.classList.remove('active');
+   if(!input.readOnly)li.classList.add('active');
+  });
   input.addEventListener('input',()=>{state.values[i]=input.value;input.removeAttribute('aria-invalid');flag.textContent='';save()});
   field.append(input,flag);li.append(label,field);$('clues').append(li);
  });
@@ -169,13 +184,41 @@ function paint(){
  }
  $('reward').hidden=state.found.length!==8;
 }
-for(const ch of 'äöüõšž'){
- const b=document.createElement('button');b.type='button';b.textContent=ch;
- b.addEventListener('click',()=>{const f=lastField||$('answer-0');if(f.readOnly)return;
-  f.setRangeText(ch,f.selectionStart??f.value.length,f.selectionEnd??f.value.length,'end');
-  f.dispatchEvent(new Event('input',{bubbles:true}));f.focus()
- });
- $('letters').append(b)
+function keyboardInput(key){
+ const f=lastField||$('answer-0');
+ if(!f||f.readOnly)return;
+ if(key==='next'){
+  const i=Number(f.id.slice('answer-'.length)), next=$('answer-'+(i+1));
+  if(next)next.focus();else $('check').focus();
+  return;
+ }
+ const a=f.selectionStart??f.value.length, b=f.selectionEnd??f.value.length;
+ if(key==='delete'){
+  if(a===b&&a===0)return;
+  f.setRangeText('',a===b?a-1:a,b,'end');
+ }else{
+  if(f.value.length-b+a>=f.maxLength)return;
+  f.setRangeText(key,a,b,'end');
+ }
+ const caret=f.selectionEnd;
+ f.dispatchEvent(new Event('input',{bubbles:true}));
+ if(document.activeElement!==f){f.focus({preventScroll:true});f.setSelectionRange(caret,caret)}
+ const rect=f.getBoundingClientRect(), deck=$('letters').getBoundingClientRect();
+ if(rect.top<0||rect.bottom>deck.top-8)f.scrollIntoView({block:'center'});
+}
+for(const [i,row] of ['qwertyuiop','asdfghjkl','zxcvbnm','õäöüšž'].entries()){
+ const line=document.createElement('div');line.className='kbd-row';
+ function add(key,label,spoken=''){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.key=key;
+  if(spoken){b.setAttribute('aria-label',spoken);b.title=spoken;b.className='key-action'}
+  else if(i===3)b.className='accent';
+  b.addEventListener('mousedown',e=>e.preventDefault());
+  b.addEventListener('click',()=>keyboardInput(key));
+  line.append(b);
+ }
+ for(const ch of row)add(ch,ch);
+ if(i===3){add('delete','⌫','Kustuta');add('next','→','Järgmine väli')}
+ $('letters').append(line)
 }
 for(const p of puzzles){const o=document.createElement('option');o.value=p.num;$('topics').append(o)}
 function navigate(n){if(location.hash!==token(n))location.hash=token(n);open(n)}
