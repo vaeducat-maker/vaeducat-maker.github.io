@@ -57,9 +57,11 @@
   // Reapply the initial anchor after images and layout finish loading.
   if (initialSection) {
     initialSection.style.scrollMarginTop = '100px';
-    const showSection = () => initialSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+    // A deep link must land immediately even though the page uses smooth
+    // scrolling for the menu. Reapply after the browser restores the page.
+    const showSection = () => initialSection.scrollIntoView({ behavior: 'instant', block: 'start' });
     requestAnimationFrame(showSection);
-    window.addEventListener('load', showSection, { once: true });
+    window.addEventListener('load', () => requestAnimationFrame(showSection), { once: true });
   }
 
   // Same-page menu links scroll without adding an extra hash-history step.

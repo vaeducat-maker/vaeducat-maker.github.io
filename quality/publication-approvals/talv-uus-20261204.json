@@ -6,8 +6,8 @@
   "publicEntry": "index.html",
   "sourceAudit": "scripts/november-publication-browser-audit.js",
   "allowedChangedSharedFiles": {
-    "index.html": "e1a5c3863e91f1ad22c4add7f5569ba4cecdc803",
-    "home-refresh.js": "42a2193ab91fed3120da7e4cd7010ee3e957f072",
+    "index.html": "1748538d90d426c1829a794168578b4a71c88e69",
+    "home-refresh.js": "b5bc26e5da9d2cd7daccd5a766edba2c13bb1a3f",
     "data/catalog.json": "eacbe486d06af15f950fd4175ca8a612b5ef2ec0"
   },
   "ownerDecision": "Owner explicitly requested publication: Talv first in UUS, followed by December, rounding and written arithmetic; one lower item leaves UUS but stays public. Removes only the obsolete homepage placement flag from Metsloomad in the catalog; both older materials remain public. No kit, game, Eesti keel listing or social-media changes."
