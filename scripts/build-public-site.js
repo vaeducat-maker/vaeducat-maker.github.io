@@ -154,6 +154,7 @@ const publicFiles = [
   'materials/ristsonad-sugis/online/crossword-engine.js',
   'materials/ristsonad-sugis/online/crossword.css',
   'materials/ristsonad-sugis/online/index.html',
+  'materials/talv-pildid/index.html',
   'materials/tanased-ulesanded/index.html',
   'materials/tunniplaan/index.html',
   'materials/tunniplaanid-10/index.html',
