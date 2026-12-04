@@ -34,7 +34,7 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
   const home=fs.readFileSync(path.join(late,'dist/index.html'),'utf8');
   assert(home.includes('data-edukass-curated-uus'));
   assert(home.includes(prefix+'plakat.jpg?v=hele'));
-  assert(home.includes('home-refresh.js?v=talv-uus-2'),'Cloudflare must preserve the curated release version');
+  assert(home.includes('home-refresh.js?v=talv-uus-3'),'Cloudflare must preserve the curated release version');
  }finally{fs.rmSync(late,{recursive:true,force:true})}
  const server=http.createServer((req,res)=>{
   const u=new URL(req.url,'http://127.0.0.1');

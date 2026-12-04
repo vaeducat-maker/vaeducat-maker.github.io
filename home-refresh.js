@@ -56,10 +56,13 @@
 
   // Reapply the initial anchor after images and layout finish loading.
   if (initialSection) {
-    initialSection.style.scrollMarginTop = '100px';
-    // A deep link must land immediately even though the page uses smooth
-    // scrolling for the menu. Reapply after the browser restores the page.
-    const showSection = () => initialSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+    // On compact layouts the sticky header can exceed 100px.
+    // Deep links must clear it immediately, including after reload.
+    const showSection = () => {
+      const header = document.querySelector('.site-header');
+      initialSection.style.scrollMarginTop = Math.max(100, Math.ceil(header?.offsetHeight || 0) + 8) + 'px';
+      initialSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
     requestAnimationFrame(showSection);
     window.addEventListener('load', () => requestAnimationFrame(showSection), { once: true });
   }
