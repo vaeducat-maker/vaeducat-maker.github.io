@@ -3,14 +3,14 @@
   "page": "materials/talv-sonasalat-komplekt/index.html",
   "catalogId": "sonasalat-talv-komplekt",
   "assets": {
-    "materials/talv-sonasalat-komplekt/index.html": "2d672df622a36d280d9c5c44ced9e186cb4c0b4014b145cb2809b487e1f0beeb",
+    "materials/talv-sonasalat-komplekt/index.html": "69a9764065d198febd72473c37253d9a6c471483c35e012a91ae599a295fb977",
     "materials/talv-sonasalat-komplekt/eelvaade.webp": "37556549a8d7f910c17d1ae084591c1c67119efea615770e9cec276d8a088e63",
     "materials/talv-sonasalat-komplekt/EDUKASS-Talv-01-Pildikaardid.pdf": "0385f3dd5ad03c3a075e44784708827720247b4fe276f1506d3fea6e68915fba",
     "materials/talv-sonasalat-komplekt/EDUKASS-Talv-02-Sonasalatid-Kaks-Erinevat.pdf": "fcdd4c4131ae7e8a779f2330f749c5bec69a983ba0117a8e5ff2e4503814c6d5",
     "materials/talv-sonasalat-komplekt/EDUKASS-Talv-03-Sonasalatid-Kaks-Samasugust.pdf": "de2a3dff7827d059ed848dc8b19b165ec3bca1f4dedab62dfc34e219acf80287",
-    "materials/talv-sonasalat-komplekt/plakat.jpg": "a78fb89efdd43ebdd5e1b0774b2ee89e134cb987d4e63807596bccb0b2d22bd5",
-    "materials/talv-sonasalat-komplekt/ulevaade.mp4": "f107eca0ec9958560df68102594f13a05f893e9bb39c28e1045ec7e7e2197fd6",
-    "materials/talv-sonasalat-komplekt/reel-kaader.webp": "e22266c0bce386932c80693948698771f246c966b980e1545aabe6e2e01cce75"
+    "materials/talv-sonasalat-komplekt/plakat.jpg": "2bd8886be58858192d77caab0459f947b7a8eddc9cf79586be15f62ef75744fe",
+    "materials/talv-sonasalat-komplekt/ulevaade.mp4": "148fe696bbbe92ab258d8c49df7fc69c0bf0762bb7215e9d145a37943b4b1384",
+    "materials/talv-sonasalat-komplekt/reel-kaader.webp": "29d72c3ac6042c8b4a733061b8c69277f54341ffc486490e1d1fdf8e1856e4b5"
   },
   "printPages": {
     "EDUKASS-Talv-01-Pildikaardid.pdf": 20,

@@ -14,7 +14,7 @@ for(const [f,digest] of Object.entries(c.assets)){
 const catalog=JSON.parse(read('data/catalog.json'));
 const kit=catalog.products.filter(p=>p.id===c.catalogId);
 assert.equal(kit.length,1);assert.equal(kit[0].priceType,'free');assert.equal(kit[0].category,'eesti-keel');
-assert.equal(kit[0].page,prefix);
+assert.equal(kit[0].page,prefix);assert.equal(kit[0].preview,prefix+'plakat.jpg');
 assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.keys(c.printPages).sort());
 
 (async()=>{
@@ -59,6 +59,17 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
    const card=p.locator('#eesti-keel .category-material-grid > article').first();
    assert.equal(await card.locator('h3').textContent(),'Sõnasalat: Talv');assert.match(await card.textContent(),/TASUTA/);
    assert.equal(await p.locator('#sonasalat-talv-komplekt').count(),1);
+   await card.locator('.talv-catalog-media').scrollIntoViewIfNeeded();
+   const catalogVideo=card.locator('video'),catalogPoster=card.locator('img');
+   assert(await catalogVideo.isVisible()&&await catalogPoster.isVisible());
+   assert(await catalogVideo.evaluate(v=>v.controls&&v.playsInline&&!v.autoplay&&v.preload==='none'));
+   assert(await catalogPoster.evaluate(async n=>{await n.decode();return n.naturalWidth===1080&&n.naturalHeight===1350}));
+   const expectedMedia=prefix+'ulevaade.mp4?v=hele';
+   assert.equal(new URL(await catalogVideo.locator('source').getAttribute('src'),p.url()).pathname+new URL(await catalogVideo.locator('source').getAttribute('src'),p.url()).search,expectedMedia);
+   const [cardPosterTab]=await Promise.all([p.context().waitForEvent('page'),card.getByRole('link',{name:'Vaata plakatit',exact:true}).click()]);
+   await cardPosterTab.waitForLoadState();assert(new URL(cardPosterTab.url()).pathname.endsWith('/plakat.jpg'));await cardPosterTab.close();
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+   await card.screenshot({path:path.join(evidence,'talv-komplekt-catalog-'+width+'.png')});
    assert.equal(await p.locator('#eesti-keel .category-material-grid > article').nth(1).locator('h3').textContent(),'Riimikaardid');
    await card.getByRole('link',{name:/Vaata materjali/}).click();
    assert.equal(new URL(p.url()).pathname,prefix);
@@ -69,7 +80,7 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
    assert(await photo.evaluate(async n=>{await n.decode();return n.naturalWidth===1080&&n.naturalHeight===1350}));
    assert(await video.evaluate(v=>v.controls&&v.playsInline&&!v.autoplay&&v.getBoundingClientRect().bottom<=innerHeight));
    assert(await photo.evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
-   assert.equal(await video.locator('source').getAttribute('src'),'ulevaade.mp4');
+   assert.equal(await video.locator('source').getAttribute('src'),'ulevaade.mp4?v=hele');
    const [posterTab]=await Promise.all([p.context().waitForEvent('page'),p.getByRole('link',{name:'Vaata plakatit suurelt'}).click()]);
    await posterTab.waitForLoadState();assert(new URL(posterTab.url()).pathname.endsWith('/plakat.jpg'));await posterTab.close();
    const mp4=await p.request.get(local+prefix+'ulevaade.mp4');
