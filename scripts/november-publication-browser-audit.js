@@ -94,6 +94,13 @@ const server=http.createServer((req,res)=>{
    await decFrame.locator('button').first().waitFor({state:'attached',timeout:15000});
    if(width===390)await page.screenshot({path:path.join(evidence,'detsember-presentation-390.png')});
 
+   // Stub the collector before the homepage loads so tests never enter real stats.
+   const clicks=[];
+   await page.exposeFunction('recordPlausibleTestClick',(name,options)=>{clicks.push([name,options??null]);});
+   await page.addInitScript(()=>{
+    window.plausible=(name,options)=>{window.recordPlausibleTestClick(name,options);};
+    window.plausible.init=()=>{};
+   });
    await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
    // TALV_UUS_BROWSER_AUDIT: replace only the old homepage placements.
    const uus=page.locator('main > #uus:first-child');
@@ -133,6 +140,12 @@ const server=http.createServer((req,res)=>{
    assert(await inline.locator('#next').isVisible(),'The embedded deck must expose its real controls');
    await inline.locator('#next').click();
    await inline.getByRole('heading',{name:'Detsembri rahvapärased nimed'}).waitFor({state:'visible'});
+   assert.deepEqual(clicks,[['Detsember Presentation Click',{props:{placement:'uus-inline'}}]],
+    'Only the actual December launch, not page load or slide navigation, counts');
+   await december.locator('.home-new-card-copy a[href="/rahvakalender/detsember/esitlus/"]').evaluate(link=>{
+    link.addEventListener('click',event=>event.preventDefault(),{once:true});
+    link.click();
+   });
    assert.equal(await cards.nth(1).locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
    assert.equal(await cards.nth(2).locator('.home-new-card-copy a[href="/games/umardamine/"]').count(),1);
    assert.equal(await cards.nth(3).locator('a[href="kirjalik-arvutamine/"]').count(),1);
@@ -141,6 +154,11 @@ const server=http.createServer((req,res)=>{
    await lead.getByRole('link',{name:/Vaata komplekti/}).click();
    assert.equal(new URL(page.url()).pathname,'/materials/talv-sonasalat-komplekt/');
    assert.equal(await page.locator('h1').textContent(),'Sõnasalat: Talv');
+   assert.deepEqual(clicks,[
+    ['Detsember Presentation Click',{props:{placement:'uus-inline'}}],
+    ['Detsember Presentation Click',{props:{placement:'uus-fullscreen'}}],
+    ['Sonasalat Talv Click',null]
+   ], 'UUS buttons send exactly one goal event each, with no visitor data');
 
    await page.goto(origin+'/materials/#eesti-keel',{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('#eesti-keel a[href="/rahvakalender/november/"]').count()>=1,true,'Missing in Eesti keel');
