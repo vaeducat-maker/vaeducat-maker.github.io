@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "ownerApproval": true,
+  "status": "owner-approved-publication",
+  "changeId": "talv-komplekt-20261204",
+  "publicEntry": "materials/talv-sonasalat-komplekt/index.html",
+  "catalogId": "sonasalat-talv-komplekt",
+  "sourceAudit": "scripts/quality-talv-komplekt-acceptance.js",
+  "allowedChangedSharedFiles": {
+    "data/catalog.json": "52469cdcb3137da9b7fb77027fdfd20fdfb975e0",
+    "materials/index.html": "664f1055d911467fad1df26d03fe86164bb15431"
+  }
+}

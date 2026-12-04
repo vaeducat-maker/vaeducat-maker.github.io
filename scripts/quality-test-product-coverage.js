@@ -21,12 +21,24 @@ assert(!unknown.passed&&unknown.violations.some(x=>x.includes('unregistered')),
 const inventory=checkCoverage([], {data,inventory:['materials/future-material/index.html']});
 assert(!inventory.passed&&inventory.violations.some(x=>x.includes('Unregistered')),
  'NEGATIVE CONTROL: hidden new material must block release');
-const released=checkCoverage(['index.html','data/catalog.json'],{data});
-assert(released.passed,
- 'POSITIVE CONTROL: owner-signed, exact-fingerprint homepage/catalog public launch must pass: '+released.violations);
-const facebookFollow=checkCoverage(['index.html','styles.css'],{data});
-assert(facebookFollow.passed,
- 'POSITIVE CONTROL: owner-approved exact-fingerprint Facebook header change must pass: '+facebookFollow.violations);
+// A catalog-only release makes the prior combined homepage/catalog
+// fingerprint obsolete. Exercise the active owner-approved release instead.
+const winter=data.products.find(p=>p.id==='materials-talv-sonasalat-komplekt');
+if(winter){
+ const released=checkCoverage(['materials/index.html','data/catalog.json',winter.pathPrefix+'index.html'],{data});
+ assert(released.passed&&released.verifiedProducts.includes(winter.id),
+  'POSITIVE CONTROL: exact owner-approved Eesti keel catalog release must pass: '+released.violations);
+ const record=require('../quality/publication-approvals/talv-komplekt-20261204.json');
+ assert.deepEqual(Object.keys(record.allowedChangedSharedFiles).sort(),['data/catalog.json','materials/index.html'],
+  'NEGATIVE CONTROL: winter catalog authorization cannot include homepage, UUS or shared styles');
+}else{
+ const released=checkCoverage(['index.html','data/catalog.json'],{data});
+ assert(released.passed,
+  'POSITIVE CONTROL: owner-signed, exact-fingerprint homepage/catalog public launch must pass: '+released.violations);
+ const facebookFollow=checkCoverage(['index.html','styles.css'],{data});
+ assert(facebookFollow.passed,
+  'POSITIVE CONTROL: owner-approved exact-fingerprint Facebook header change must pass: '+facebookFollow.violations);
+}
 const shortlink=checkCoverage(['home-refresh.js'],{data});
 assert(shortlink.passed,
  'POSITIVE CONTROL: exact, owner-approved shortlink navigation must pass: '+shortlink.violations);

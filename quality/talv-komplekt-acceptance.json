@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "page": "materials/talv-sonasalat-komplekt/index.html",
+  "catalogId": "sonasalat-talv-komplekt",
+  "assets": {
+    "materials/talv-sonasalat-komplekt/index.html": "aad79d1db3254869be36c9bdc4317b7a6e6a2baad7cb06f4600ce4c37313c739",
+    "materials/talv-sonasalat-komplekt/eelvaade.webp": "37556549a8d7f910c17d1ae084591c1c67119efea615770e9cec276d8a088e63",
+    "materials/talv-sonasalat-komplekt/EDUKASS-Talv-01-Pildikaardid.pdf": "0385f3dd5ad03c3a075e44784708827720247b4fe276f1506d3fea6e68915fba",
+    "materials/talv-sonasalat-komplekt/EDUKASS-Talv-02-Sonasalatid-Kaks-Erinevat.pdf": "fcdd4c4131ae7e8a779f2330f749c5bec69a983ba0117a8e5ff2e4503814c6d5",
+    "materials/talv-sonasalat-komplekt/EDUKASS-Talv-03-Sonasalatid-Kaks-Samasugust.pdf": "de2a3dff7827d059ed848dc8b19b165ec3bca1f4dedab62dfc34e219acf80287"
+  },
+  "printPages": {
+    "EDUKASS-Talv-01-Pildikaardid.pdf": 20,
+    "EDUKASS-Talv-02-Sonasalatid-Kaks-Erinevat.pdf": 6,
+    "EDUKASS-Talv-03-Sonasalatid-Kaks-Samasugust.pdf": 11
+  }
+}

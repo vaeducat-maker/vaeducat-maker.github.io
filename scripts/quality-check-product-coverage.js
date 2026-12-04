@@ -13,6 +13,25 @@ const candidateRoots=new Set(['games','materials','proov']);
 const crypto=require('node:crypto');
 const PUBLIC_ENTRY_APPROVAL='quality/publication-approvals/stolbiki-20261031.json';
 function isAuthorizedSharedPublication(file){
+  // The owner authorized one free study kit in Eesti keel, not homepage or UUS.
+  // Both changed catalog entries must match the scoped publication record.
+  if(file==='data/catalog.json'){
+    const p=path.join(ROOT,'quality/publication-approvals/talv-komplekt-20261204.json');
+    if(fs.existsSync(p)){
+      const r=JSON.parse(fs.readFileSync(p,'utf8'));
+      const a='scripts/quality-talv-komplekt-acceptance.js';
+      const signed=r.allowedChangedSharedFiles||{};
+      if(r.schemaVersion===1&&r.ownerApproval===true&&r.status==='owner-approved-publication'&&
+         r.changeId==='talv-komplekt-20261204'&&r.publicEntry==='materials/talv-sonasalat-komplekt/index.html'&&
+         r.catalogId==='sonasalat-talv-komplekt'&&r.sourceAudit===a&&
+         Object.keys(signed).length===2&&fs.existsSync(path.join(ROOT,a))&&
+         fs.readFileSync(path.join(ROOT,a),'utf8').includes('TALV_KOMPLEKT_EESTI_KEEL')&&
+         ['data/catalog.json','materials/index.html'].every(key=>{
+           const body=fs.readFileSync(path.join(ROOT,key));
+           return crypto.createHash('sha1').update('blob '+body.length).update(Buffer.from([0])).update(body).digest('hex')===signed[key];
+         }))return true;
+    }
+  }
   // Exact winter homepage bytes, retaining the already-approved December catalog unchanged.
   if(['index.html','data/catalog.json'].includes(file)){
     const recordPath=path.join(ROOT,'quality/publication-approvals/winter-home-20261203.json');

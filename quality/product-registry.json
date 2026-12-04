@@ -193,6 +193,14 @@
       "acceptance": "verified",
       "sourceContract": "quality/talv-sonasalat-acceptance.json",
       "visualAudit": "scripts/quality-talv-sonasalat-acceptance.js"
+    },
+    {
+      "id": "materials-talv-sonasalat-komplekt",
+      "pathPrefix": "materials/talv-sonasalat-komplekt/",
+      "category": "learning-material",
+      "acceptance": "verified",
+      "sourceContract": "quality/talv-komplekt-acceptance.json",
+      "visualAudit": "scripts/quality-talv-komplekt-acceptance.js"
     }
   ]
 }
