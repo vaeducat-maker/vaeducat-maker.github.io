@@ -6,9 +6,9 @@
   "publicEntry": "index.html",
   "sourceAudit": "scripts/november-publication-browser-audit.js",
   "allowedChangedSharedFiles": {
-    "index.html": "031d9a95804933dcde2c432aaf040de5fd3f2433",
+    "index.html": "14353d0ca1ce149ac4a8ca57ff3ed8ddb41c00fc",
     "home-refresh.js": "73023deb8922a370dde6292be3ac9c05a3f63389",
     "data/catalog.json": "eacbe486d06af15f950fd4175ca8a612b5ef2ec0"
   },
-  "ownerDecision": "Owner explicitly requested publication: Talv first in UUS, followed by December, rounding and written arithmetic; one lower item leaves UUS but stays public. Removes only the obsolete homepage placement flag from Metsloomad in the catalog; both older materials remain public. No kit, game, Eesti keel listing or social-media changes."
+  "ownerDecision": "Owner explicitly requested publication: Talv first in UUS, followed by December, rounding and written arithmetic; one lower item leaves UUS but stays public. Removes only the obsolete homepage placement flag from Metsloomad in the catalog; both older materials remain public. No kit, game, Eesti keel listing or social-media changes. Owner then confirmed restoring on-page playback: the previously approved Talv overview video and the existing December presentation directly in the first two UUS cards, without reordering or republishing content."
 }
