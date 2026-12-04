@@ -25,7 +25,7 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox'],executablePath:process.env.TALV_QA_CHROME||undefined});
  fs.mkdirSync(evidence,{recursive:true});
  try{
   for(const width of [390,844,1440]){
@@ -95,19 +95,28 @@ const server=http.createServer((req,res)=>{
    if(width===390)await page.screenshot({path:path.join(evidence,'detsember-presentation-390.png')});
 
    await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
-   const hero=page.locator('main > .top-december-promo').first();
-   assert.equal(await hero.locator('h1').innerText(),'Rahvakalender: detsember');
-   assert.equal(await hero.locator('iframe[src="/rahvakalender/detsember/esitlus/"]').count(),1);
-   const homeDeck=hero.frameLocator('iframe');
-   assert.equal(await homeDeck.locator('h1').textContent(),'Detsember');
-   const cover=await hero.locator('iframe').boundingBox();
-   assert(cover&&cover.y+cover.height*.3<=height,'Presentation must be visible on entry');
-   assert.equal(await hero.locator('a[href="/rahvakalender/detsember/esitlus/"]').count(),1);
-   assert.equal(await hero.locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
-   assert.equal(await page.locator('#uus a[href^="/rahvakalender/"]').count(),0,'Calendar card must be in the hero only');
-   assert.equal(await page.locator('.home-new-grid > article').first().getAttribute('data-edukass-umardamine'),'','Rounding must be first in UUS');
-   assert.equal(await page.locator('.home-new-grid > article').count(),5,'UUS must show exactly five newest materials');
-   if(width===390)await page.screenshot({path:path.join(evidence,'december-home-hero-390.png')});
+   // TALV_UUS_BROWSER_AUDIT: replace only the old homepage placements.
+   const uus=page.locator('main > #uus:first-child');
+   const cards=uus.locator('.home-new-grid > article');
+   assert.deepEqual(await cards.locator('h3').allTextContents(),[
+    'Sõnasalat: Talv','Rahvakalender: detsember','Ümardamine – Kristallirännak',
+    'Kirjalik arvutamine','Minu tunniplaanid – 10 kujundust','Riimikaardid'
+   ]);
+   assert.equal(await page.locator('main > .top-december-promo').count(),0,'December only belongs in the second UUS card');
+   const lead=cards.first();
+   const headline=await uus.locator('h1').boundingBox();
+   assert(headline&&headline.y<headline.height+height,'UUS should be visible on entry');
+   assert(await lead.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth===1080&&img.getBoundingClientRect().top<innerHeight}));
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage must fit the viewport');
+   assert.equal(await cards.nth(1).locator('a[href="/rahvakalender/detsember/esitlus/"]').count(),1);
+   assert.equal(await cards.nth(1).locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
+   assert.equal(await cards.nth(2).locator('.home-new-card-copy a[href="/games/umardamine/"]').count(),1);
+   assert.equal(await cards.nth(3).locator('a[href="kirjalik-arvutamine/"]').count(),1);
+   assert.equal(await cards.locator('a[href*="hommikulood"]').count(),0);
+   if(width===390)await page.screenshot({path:path.join(evidence,'talv-home-uus-390.png')});
+   await lead.getByRole('link',{name:/Vaata komplekti/}).click();
+   assert.equal(new URL(page.url()).pathname,'/materials/talv-sonasalat-komplekt/');
+   assert.equal(await page.locator('h1').textContent(),'Sõnasalat: Talv');
 
    await page.goto(origin+'/materials/#eesti-keel',{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('#eesti-keel a[href="/rahvakalender/november/"]').count()>=1,true,'Missing in Eesti keel');
@@ -116,7 +125,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('#kaelised-oskused a[href="loika-kosmoserada/"]').count()>=1,true,'Legacy cutouts must remain in their category');
    await context.close();
   }
-  console.log('PASS DECEMBER_PUBLICATION_BROWSER_AUDIT + DECEMBER_HOME_HERO_AUDIT: presentation in homepage hero, rounding first in UUS, both months in Eesti keel; 390/844/1440 px');
+  console.log('PASS DECEMBER_PUBLICATION_BROWSER_AUDIT + DECEMBER_HOME_HERO_AUDIT: Talv, December, rounding and arithmetic in UUS order; both months in Eesti keel; 390/844/1440 px');
  }finally{
   await browser.close();
   await new Promise(resolve=>server.close(resolve));

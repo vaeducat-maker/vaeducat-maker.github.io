@@ -56,10 +56,15 @@
 
   // Reapply the initial anchor after images and layout finish loading.
   if (initialSection) {
-    initialSection.style.scrollMarginTop = '100px';
-    const showSection = () => initialSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+    // On compact layouts the sticky header can exceed 100px.
+    // Deep links must clear it immediately, including after reload.
+    const showSection = () => {
+      const header = document.querySelector('.site-header');
+      initialSection.style.scrollMarginTop = Math.max(100, Math.ceil(header?.offsetHeight || 0) + 8) + 'px';
+      initialSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
     requestAnimationFrame(showSection);
-    window.addEventListener('load', showSection, { once: true });
+    window.addEventListener('load', () => requestAnimationFrame(showSection), { once: true });
   }
 
   // Same-page menu links scroll without adding an extra hash-history step.
@@ -100,7 +105,7 @@
 })();
 
 (() => {
-  const grid = document.querySelector('.home-new-grid');
+  const grid = document.querySelector('.home-new-grid:not([data-edukass-curated-uus])');
   if (!grid || grid.querySelector('[data-edukass-minu-suvi]')) return;
 
   const card = document.createElement('article');
@@ -125,7 +130,7 @@
 })();
 
 (() => {
-  const grid = document.querySelector('.home-new-grid');
+  const grid = document.querySelector('.home-new-grid:not([data-edukass-curated-uus])');
   if (!grid || grid.querySelector('[data-edukass-hommikulood]')) return;
 
   const card = document.createElement('article');
@@ -154,7 +159,7 @@
  * - when a sixth card appears, the oldest card at the bottom drops out automatically.
  */
 (() => {
-  const grid = document.querySelector('.home-new-grid');
+  const grid = document.querySelector('.home-new-grid:not([data-edukass-curated-uus])');
   if (!grid) return;
   const cards = [...grid.querySelectorAll(':scope > .home-new-card')];
   cards.slice(5).forEach(card => card.remove());

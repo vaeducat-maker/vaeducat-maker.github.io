@@ -208,7 +208,7 @@ async function checkCompetitor() {
   const url='http://127.0.0.1:'+port+'/proov/stolbiki-250/index.html';
   let browser;
   try {
-    browser=await chromium.launch({headless:true});
+    browser=await chromium.launch({headless:true,executablePath:process.env.TALV_QA_CHROME||undefined});
 
     // PUBLIC_LAUNCH_NAVIGATION: real first-visit from the public homepage.
     // The user approved publication only after the whole game passed QA.
@@ -224,18 +224,18 @@ async function checkCompetitor() {
         const publicLinks=await page.evaluate(()=>{
           const list=[...document.querySelectorAll('a[href="kirjalik-arvutamine/"]')];
           const catalogCount=document.querySelectorAll('.home-new-stolbiki').length;
-          const decemberFirst=!!document.querySelector('main > .top-december-promo iframe[src="/rahvakalender/detsember/esitlus/"]');
-          const roundingInUus=!!document.querySelector('#uus .home-new-grid > article:first-child[data-edukass-umardamine] a[href="/games/umardamine/"]');
+          const decemberSecond=!!document.querySelector('#uus .home-new-grid > article:nth-child(2) a[href="/rahvakalender/detsember/esitlus/"]');
+          const roundingInUus=!!document.querySelector('#uus .home-new-grid > article:nth-child(3)[data-edukass-umardamine] a[href="/games/umardamine/"]');
           const heroLink=!!document.querySelector('.top-math-promo a[href="kirjalik-arvutamine/"]');
           const uusLink=!!document.querySelector('.home-new-stolbiki a[href="kirjalik-arvutamine/"]');
           const gamesLink=!!document.querySelector('.home-feature-card a[href="kirjalik-arvutamine/"]');
-          const heroAtTop=document.querySelector('.top-math-promo')?.getBoundingClientRect().top<innerHeight;
-          return{count:list.length,newCards:catalogCount,decemberFirst,roundingInUus,heroLink,uusLink,gamesLink,heroAtTop,
+          const heroAtTop=document.querySelector('main > #uus:first-child .home-new-talv')?.getBoundingClientRect().top<innerHeight;
+          return{count:list.length,newCards:catalogCount,decemberSecond,roundingInUus,heroLink,uusLink,gamesLink,heroAtTop,
             visibleNames:list.map(x=>x.closest('article,.top-math-promo')?.querySelector('h1,h2,h3')?.textContent||'')};
         });
-        note('public-launch','Kirjalik arvutamine remains discoverable in UUS and Mängud beside rounding, with December shown first',
+        note('public-launch','Kirjalik arvutamine remains discoverable in UUS and Mängud beside rounding, with the Talv kit first and December second',
           publicLinks.count===2&&publicLinks.newCards===1&&
-          publicLinks.decemberFirst&&publicLinks.roundingInUus&&!publicLinks.heroLink&&publicLinks.uusLink&&publicLinks.gamesLink&&publicLinks.heroAtTop&&
+          publicLinks.decemberSecond&&publicLinks.roundingInUus&&!publicLinks.heroLink&&publicLinks.uusLink&&publicLinks.gamesLink&&publicLinks.heroAtTop&&
           publicLinks.visibleNames.every(x=>x.includes('Kirjalik arvutamine')),
           JSON.stringify(publicLinks),'critical');
         const catalog=await page.evaluate(async()=>await(await fetch('/data/catalog.json')).json());

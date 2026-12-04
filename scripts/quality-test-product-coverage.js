@@ -39,6 +39,8 @@ if(winter){
  assert(facebookFollow.passed,
   'POSITIVE CONTROL: owner-approved exact-fingerprint Facebook header change must pass: '+facebookFollow.violations);
 }
+const talvUus=checkCoverage(['index.html','home-refresh.js','data/catalog.json'],{data});
+assert(talvUus.passed,'Owner-approved curated UUS placement must pass: '+talvUus.violations);
 const shortlink=checkCoverage(['home-refresh.js'],{data});
 assert(shortlink.passed,
  'POSITIVE CONTROL: exact, owner-approved shortlink navigation must pass: '+shortlink.violations);
