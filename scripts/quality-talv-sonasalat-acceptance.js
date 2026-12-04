@@ -47,21 +47,38 @@ async function audit(){
    assert.equal(await page.locator('#theme').textContent(),'Talveriided');
    assert.equal(await page.locator('#topics option').count(),10);
    assert.equal(await page.locator('.item').count(),8);
-   assert.equal(await page.locator('.board').count(),0);
+   assert(!(await page.locator('.board').isVisible()));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
    const p=puzzles[1];
    const act=locator=>width<900?locator.tap():locator.click();
    await page.locator('#answer-0').fill('vale');
    await act(page.locator('#check'));
    assert.equal(await page.locator('#answer-0').getAttribute('aria-invalid'),'true');
-   assert.equal(await page.locator('.board').count(),0);
+   assert(!(await page.locator('.board').isVisible()));
+   await act(page.locator('#mode-grid'));
+   assert(await page.locator('.board').isVisible());
+   assert.equal(await page.locator('.words li').count(),0);
+   const earlyCells=page.locator('.cell');
+   assert.equal(await earlyCells.count(),144);
+   if(width===390){
+    for(const [w] of p.rows){
+     const [r,c,d]=p.key[w], a=r*n+c;
+     await act(earlyCells.nth(a));await act(earlyCells.nth(a+(w.length-1)*(d?n:1)));
+    }
+    assert.equal(await page.locator('.words .done').count(),8);
+    assert(await page.locator('#finish-words').isVisible());
+    assert(!(await page.locator('#reward-next').isVisible()));
+    assert.equal(await page.locator('#progress').textContent(),'0 / 10 tehtud');
+    await act(page.locator('#finish-words'));
+   }else await act(page.locator('#mode-words'));
+   assert.equal(await page.locator('#answer-0').inputValue(),'vale');
    assert.equal(await page.locator('#answer-0').getAttribute('inputmode'),'none');
    const keys=await page.locator('#letters button').evaluateAll(bs=>bs.map(b=>b.dataset.key));
    assert.deepEqual(keys.slice().sort(),[...'abcdefghijklmnopqrstuvwxyzõäöüšž','delete','next'].sort());
+   await page.locator('#answer-0').fill('');
    for(const [i,[w]] of p.rows.entries()){
     if(i>0)await act(page.locator('#letters [data-key=next]'));
     assert.equal(await page.locator('input:focus').getAttribute('id'),'answer-'+i);
-    if(i===0)await page.locator('#answer-0').fill('');
     for(const ch of w)await act(page.locator('#letters [data-key="'+ch+'"]'));
     if(i===0){
      await act(page.locator('#letters [data-key=ž]'));
@@ -85,10 +102,11 @@ async function audit(){
     assert.equal(await page.locator('.words .done').count(),8);
     assert(await page.locator('#reward').isVisible());
     await page.reload();assert(await page.locator('#reward').isVisible());
-    await act(page.locator('#recap'));assert(await page.locator('#word-step').isVisible());
-    await act(page.getByRole('button',{name:'Järgmine teema'}));
+    await act(page.locator('#mode-words'));
+    assert(await page.locator('#word-step').isVisible());
+    await act(page.locator('#mode-grid'));await act(page.getByRole('button',{name:'Järgmine teema'}));
     assert.equal(await page.locator('#theme').textContent(),'Talvemängud');
-    assert.equal(await page.locator('.board').count(),0);
+    assert(!(await page.locator('.board').isVisible()));
    }
    assert.deepEqual(errors,[]);
    await ctx.close();
