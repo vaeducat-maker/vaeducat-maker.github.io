@@ -110,7 +110,7 @@ const server=http.createServer((req,res)=>{
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage must fit the viewport');
    assert.equal(await cards.nth(1).locator('a[href="/rahvakalender/detsember/esitlus/"]').count(),1);
    assert.equal(await cards.nth(1).locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
-   assert.equal(await cards.nth(2).locator('a[href="/games/umardamine/"]').count(),1);
+   assert.equal(await cards.nth(2).locator('.home-new-card-copy a[href="/games/umardamine/"]').count(),1);
    assert.equal(await cards.nth(3).locator('a[href="kirjalik-arvutamine/"]').count(),1);
    assert.equal(await cards.locator('a[href*="hommikulood"]').count(),0);
    if(width===390)await page.screenshot({path:path.join(evidence,'talv-home-uus-390.png')});
