@@ -185,6 +185,14 @@
       "acceptance": "verified",
       "sourceContract": "quality/talv-pildid-acceptance.json",
       "visualAudit": "scripts/quality-talv-pildid-acceptance.js"
+    },
+    {
+      "id": "materials-talv-sonasalat",
+      "pathPrefix": "materials/talv-sonasalat/",
+      "category": "learning-material",
+      "acceptance": "verified",
+      "sourceContract": "quality/talv-sonasalat-acceptance.json",
+      "visualAudit": "scripts/quality-talv-sonasalat-acceptance.js"
     }
   ]
 }
