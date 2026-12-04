@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+'use strict';
+// TALV_KOMPLEKT_EESTI_KEEL: the published teacher kit, not the locked learner or presentation surfaces.
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'), page='materials/talv-sonasalat-komplekt/index.html';
+const prefix='/'+path.posix.dirname(page)+'/', c=require('../quality/talv-komplekt-acceptance.json');
+const read=f=>fs.readFileSync(path.join(root,f));
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+assert.equal(c.page,page);
+for(const [f,digest] of Object.entries(c.assets)){
+ const b=read(f);assert.equal(sha(b),digest,f);
+ if(f.endsWith('.pdf'))assert.equal(b.subarray(0,5).toString(),'%PDF-');
+}
+const catalog=JSON.parse(read('data/catalog.json'));
+const kit=catalog.products.filter(p=>p.id===c.catalogId);
+assert.equal(kit.length,1);assert.equal(kit[0].priceType,'free');assert.equal(kit[0].category,'eesti-keel');
+assert.equal(kit[0].page,prefix);
+assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.keys(c.printPages).sort());
+
+(async()=>{
+ const server=http.createServer((req,res)=>{
+  const u=new URL(req.url,'http://127.0.0.1');
+  let file=path.resolve(root,'.'+decodeURIComponent(u.pathname));
+  if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(404).end();return}
+  if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+  if(!fs.existsSync(file)){res.writeHead(404).end();return}
+  const ext=path.extname(file), ct={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.pdf':'application/pdf'};
+  res.writeHead(200,{'Content-Type':ct[ext]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let b;
+ try{
+  const args=process.env.TALV_QA_CHROME?{executablePath:process.env.TALV_QA_CHROME,args:['--no-sandbox']}:{headless:true};
+  b=await require('playwright').chromium.launch(args);
+  const local='http://127.0.0.1:'+server.address().port;
+  const evidence=path.join(root,'artifacts/edukass-quality');fs.mkdirSync(evidence,{recursive:true});
+  for(const [width,height] of [[390,844],[1440,900]]){
+   const p=await b.newPage({viewport:{width,height},acceptDownloads:true});
+   await p.route('**/*',r=>r.request().url().startsWith(local)?r.continue():r.abort());
+   const got=await p.goto(local+'/materials/#eesti-keel');assert.equal(got.status(),200);
+   const card=p.locator('#eesti-keel .category-material-grid > article').first();
+   assert.equal(await card.locator('h3').textContent(),'Sõnasalat: Talv');assert.match(await card.textContent(),/TASUTA/);
+   assert.equal(await p.locator('#sonasalat-talv-komplekt').count(),1);
+   await card.getByRole('link',{name:/Vaata materjali/}).click();
+   assert.equal(new URL(p.url()).pathname,prefix);
+   assert.equal(await p.locator('main h1').textContent(),'Sõnasalat: Talv');
+   assert.match(await p.locator('.talv-hero .meta').textContent(),/TASUTA/);
+   assert.deepEqual(await p.locator('.talv-option h3').allTextContents(),['Töölehed','Pildikaardid','Tahvlivaade','Veebimäng']);
+   assert(await p.locator('.talv-hero img').evaluate(async n=>{await n.decode();return n.naturalWidth===960}));
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+   await p.getByRole('link',{name:'Vaata materjale'}).click();assert.equal(new URL(p.url()).hash,'#kasutusviisid');
+   await p.screenshot({path:path.join(evidence,'talv-komplekt-'+width+'.png'),fullPage:true});
+   for(const link of await p.locator('a[download]').all()){
+    const [download]=await Promise.all([p.waitForEvent('download'),link.click()]);
+    const file=download.suggestedFilename();
+    assert(c.printPages[file]);assert.equal(sha(fs.readFileSync(await download.path())),c.assets[prefix.slice(1)+file]);
+   }
+   for(const [id,dest,ready] of [['tahvlivaade','/materials/talv-pildid/','#art'],['veebimang','/materials/talv-sonasalat/','#cover-start']]){
+    await p.locator('#'+id+' a').click();assert.equal(new URL(p.url()).pathname,dest);assert(await p.locator(ready).isVisible());await p.goBack();
+   }
+   await p.getByText('Tagasi eesti keele materjalide juurde',{exact:false}).click();
+   assert.equal(new URL(p.url()).hash,'#eesti-keel');await p.close();
+  }
+  console.log('PASS: first Eesti keel card, free label, 3 exact PDF downloads, board and game, and back link, each on phone and desktop');
+ }finally{if(b)await b.close();server.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
