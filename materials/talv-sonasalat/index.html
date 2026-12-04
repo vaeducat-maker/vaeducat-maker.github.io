@@ -137,7 +137,7 @@ function open(n){
  renderClues();drawPlay();showStage(solved(puzzle,state)?'grid':'words');updateNav();
 }
 function renderClues(){
- const locked=solved(puzzle,state);$('clues').replaceChildren();$('check').hidden=locked;$('letters').hidden=locked;lastField=null;
+ const locked=solved(puzzle,state);$('feedback').textContent=locked?puzzle.rows.length+'/'+puzzle.rows.length+' õiged.':'';$('clues').replaceChildren();$('check').hidden=locked;$('letters').hidden=locked;lastField=null;
  puzzle.rows.forEach(([w,clue,anagram],i)=>{
   const li=document.createElement('li');li.className='item';
   const label=document.createElement('label');label.htmlFor='answer-'+i;
@@ -154,7 +154,7 @@ function renderClues(){
    $('clues').querySelector('.item.active')?.classList.remove('active');
    if(!input.readOnly)li.classList.add('active');
   });
-  input.addEventListener('input',()=>{state.values[i]=input.value;input.removeAttribute('aria-invalid');flag.textContent='';save();$('reset-open').hidden=false});
+  input.addEventListener('input',()=>{state.values[i]=input.value;input.removeAttribute('aria-invalid');flag.textContent='';$('feedback').textContent='';save();$('reset-open').hidden=false});
   field.append(input,flag);li.append(label,field);$('clues').append(li);
  });
 }

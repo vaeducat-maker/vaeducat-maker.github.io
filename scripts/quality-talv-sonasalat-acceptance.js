@@ -86,7 +86,16 @@ async function audit(){
     }
     assert.equal(await page.locator('#answer-'+i).inputValue(),w);
    }
+   await act(page.locator('#letters [data-key=ž]'));
    await act(page.locator('#check'));
+   assert.match(await page.locator('#feedback').textContent(),/^7\/8 õiged/);
+   await act(page.locator('#letters [data-key=delete]'));
+   assert.equal(await page.locator('#feedback').textContent(),'');
+   await act(page.locator('#check'));
+   await act(page.locator('#mode-words'));
+   assert.equal(await page.locator('#feedback').textContent(),'8/8 õiged.');
+   assert.equal(await page.locator('#clues input[readonly]').count(),8);
+   await act(page.locator('#mode-grid'));
    assert(!(await page.locator('#letters').isVisible()));
    const cells=page.locator('.cell');
    assert.equal(await cells.count(),144);assert(!(await page.locator('#word-step').isVisible()));
