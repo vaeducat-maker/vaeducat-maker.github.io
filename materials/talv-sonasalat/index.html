@@ -73,12 +73,85 @@ dialog::backdrop{background:#152e52a1}
 #snow span{position:absolute;top:50%;left:50%;font-weight:850;text-shadow:0 0 .21rem #fff;color:var(--tint);font-size:var(--size);animation:edukass-snow 1.4s var(--lag) cubic-bezier(.16,.7,.33,1) both}
 @keyframes edukass-snow{0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(0)}12%{opacity:1}72%{opacity:.92}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.8) rotate(var(--spin))}}
 @media(prefers-reduced-motion:reduce){#snow{display:none!important}}
+body.show-cover{background:#e8f4fc}
+#winter-cover{width:100%;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(.65rem,3vw,2.1rem);background:
+ radial-gradient(ellipse at 18% 82%,#72c6cd82,transparent 55%),radial-gradient(ellipse at 88% 7%,#bdd7ff88,transparent 45%),linear-gradient(153deg,#0d234b,#164367 64%,#225777);color:#fff}
+.cover-card{position:relative;isolation:isolate;width:min(100%,69rem);overflow:hidden;border:1px solid #d5f1ff65;border-radius:clamp(1.05rem,3vw,2.1rem);padding:clamp(1rem,3.8vw,3rem);box-shadow:0 28px 85px #07193785;background:
+ radial-gradient(circle at 79% 54%,#4397b977,transparent 60%),linear-gradient(146deg,#112a55,#205978 78%,#246784)}
+.cover-card:before{content:"";position:absolute;inset:0;z-index:-1;background-image:
+ radial-gradient(circle at 9% 20%,#b4e8ff 0 1px,transparent 2.5px),
+ radial-gradient(circle at 90% 15%,#f8fffd 0 2px,transparent 4px),
+ radial-gradient(circle at 42% 60%,#c9eeff 0 1px,transparent 2.4px),
+ radial-gradient(circle at 76% 74%,#bfe4ff 0 1px,transparent 2.4px);
+ background-size:11.5rem 9rem,18.3rem 12rem,9rem 11rem,12rem 14rem;opacity:.62;pointer-events:none}
+.cover-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(.6rem,2.2vw,1.3rem);gap:1rem}
+.cover-brand{color:#f6fcff;text-decoration:none;letter-spacing:.13em;font-weight:900;font-size:.95rem;min-height:2.75rem;display:inline-flex;align-items:center;gap:.45rem}
+.cover-brand i{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:.5rem;background:#edfaff;color:#1b537a;font-style:normal;font-size:1.11rem;letter-spacing:0}
+.cover-chip{display:inline-flex;align-items:center;min-height:1.9rem;border:1px solid #bee8ff7c;background:#0a2b5294;color:#ebf9ff;border-radius:1rem;padding:.13rem .62rem;font-weight:730;font-size:.88rem;white-space:nowrap}
+.cover-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-areas:"title art" "action art";column-gap:clamp(1rem,4.7vw,4rem);align-items:end}
+.cover-title{grid-area:title;align-self:end}
+.cover-kicker{color:#d0f1ff;letter-spacing:.17em;font-weight:850;font-size:clamp(.77rem,1.8vw,1rem);margin:0 0 .28rem;text-transform:uppercase}
+#cover-title{font-size:clamp(4.5rem,11.8vw,9.3rem);letter-spacing:-.085em;line-height:.91;margin:.1rem 0 0;color:#fff4d8;text-shadow:0 .12em .25em #05182e80}
+#cover-title span{display:inline-block;font-size:.34em;vertical-align:top;margin:.24em 0 0 .43em;color:#93e5ff;text-shadow:0 0 .65em #a7eaff8a;letter-spacing:0}
+.cover-art{grid-area:art;align-self:center;position:relative;display:grid;align-content:center;justify-items:center;min-width:0;margin:0;padding:clamp(.4rem,1.5vw,.95rem);border-radius:clamp(.9rem,3vw,1.7rem);background:linear-gradient(155deg,#f9fdff,#d6effa);box-shadow:0 13px 36px #071c4560;border:1px solid #f6ffff}
+.cover-art img{width:100%;max-width:31rem;max-height:clamp(11rem,45vh,25rem);object-fit:contain;display:block;border-radius:.65rem}
+.cover-demo{position:relative;display:grid;justify-items:center;gap:.28rem;margin-top:-.6rem;width:min(100%,29rem);padding:.38rem .35rem .55rem;border-radius:.8rem;background:#0f2c51;color:#e2f6ff;box-shadow:0 7px 22px #122c5255}
+.cover-example{font-size:.77rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.cover-tile-line,.cover-tiles{display:flex;align-items:center;justify-content:center;gap:clamp(.15rem,.7vw,.34rem);min-width:0}
+.cover-tile-line{gap:clamp(.3rem,1.1vw,.65rem)}
+.cover-tiles b{width:clamp(1.45rem,6.1vw,2.45rem);aspect-ratio:1;display:grid;place-items:center;border-radius:.33rem;background:#d7eafa;color:#123052;font-size:clamp(.95rem,3.65vw,1.45rem);font-weight:850;box-shadow:inset 0 -2px #84a1bc}
+.cover-tiles.end b{background:#fff0c7;color:#412f20;box-shadow:inset 0 -2px #ccab76}
+.cover-arrow{color:#c6efff;font-weight:900;font-size:1.17rem}
+.cover-controls{grid-area:action;align-self:start;margin-top:clamp(.85rem,3vw,1.8rem)}
+.cover-controls p{margin:0 0 .83rem;color:#e5f7ff;font-size:clamp(1rem,2.1vw,1.25rem);text-wrap:balance}
+.cover-start{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.2rem;min-width:10rem;padding:.64rem 1.65rem;border:1px solid #fff4d9;border-radius:.85rem;background:#ffe4a8;color:#142744;font-size:1.12rem;font-weight:900;box-shadow:0 .35rem 1rem #07214862}
+.cover-start:hover{background:#fff0cb}.cover-start:active{translate:0 1px}
+@media(max-width:42rem) and (orientation:portrait){
+ .cover-card{max-width:31rem;text-align:center;padding:clamp(.76rem,4vw,1.3rem)}
+ .cover-grid{grid-template-columns:1fr;grid-template-areas:"title" "art" "action";row-gap:clamp(.55rem,2.6vh,1.3rem)}
+ .cover-top{margin-bottom:clamp(.35rem,1.6vh,.85rem)}#cover-title{font-size:clamp(3.55rem,16vw,5.75rem)}
+ .cover-art img{max-height:min(37vh,16.3rem)}.cover-controls{margin:0}.cover-controls p{margin:0 0 .58rem}.cover-start{width:100%}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #winter-cover{padding:.35rem}.cover-card{padding:.55rem .85rem}.cover-top{margin-bottom:.25rem}
+ #cover-title{font-size:clamp(3rem,10vw,5rem)}.cover-art img{max-height:min(46vh,11.8rem)}
+ .cover-controls{margin-top:.65rem}.cover-controls p{margin-bottom:.43rem}.cover-tiles b{width:1.65rem}
+}
 </style>
 </head>
-<body><main>
+<body class="show-cover"><main id="winter-cover" aria-labelledby="cover-title">
+ <div class="cover-card">
+  <header class="cover-top">
+   <a class="cover-brand" href="https://edukass.ee/"><i aria-hidden="true">❄</i>EDUKASS</a>
+   <span class="cover-chip">10 teemat</span>
+  </header>
+  <div class="cover-grid">
+   <div class="cover-title">
+    <p class="cover-kicker">Sõnasalat</p>
+    <h1 id="cover-title">Talv<span aria-hidden="true">✦</span></h1>
+   </div>
+   <figure class="cover-art">
+    <img id="cover-image" alt="" width="517" height="414" fetchpriority="high">
+    <figcaption class="cover-demo" aria-label="Näide: s, k, u, i. Vastus: uisk.">
+     <span class="cover-example">Näide</span>
+     <span class="cover-tile-line" aria-hidden="true">
+      <span class="cover-tiles"><b>S</b><b>K</b><b>U</b><b>I</b></span>
+      <span class="cover-arrow">→</span>
+      <span class="cover-tiles end"><b>U</b><b>I</b><b>S</b><b>K</b></span>
+     </span>
+    </figcaption>
+   </figure>
+   <div class="cover-controls">
+    <p>Sea tähed õigesse järjekorda ja leia sõnad.</p>
+    <button id="cover-start" class="cover-start" type="button"><span id="cover-label">Alusta</span><span aria-hidden="true">→</span></button>
+   </div>
+  </div>
+ </div>
+</main>
+<main id="game" hidden>
 <header class="bar"><a class="brand" href="https://edukass.ee/">EDUKASS</a><div class="progress-group"><span class="progress" id="progress" role="status"></span><button class="small-control" type="button" id="award-open" hidden>Diplom</button></div></header>
 <article class="card">
-<div class="hero"><div><p class="kicker">Sõnasalat · Eesti keel</p><h1>Talv</h1><h2 id="theme"></h2><span class="state-badge" id="theme-completed" hidden>✓ Tehtud</span></div><img id="scene" alt="" width="420" height="250"></div>
+<div class="hero"><div><p class="kicker">Sõnasalat · Eesti keel</p><h1 id="game-title" tabindex="-1">Talv</h1><h2 id="theme"></h2><span class="state-badge" id="theme-completed" hidden>✓ Tehtud</span></div><img id="scene" alt="" width="420" height="250"></div>
 <div class="topics"><label for="topics">Teema</label><select id="topics"></select></div>
 <div class="modes" role="group" aria-label="Vali ülesanne"><button id="mode-words" type="button" aria-pressed="true" aria-controls="word-step">Laused</button><button id="mode-grid" type="button" aria-pressed="false" aria-controls="second">Ruudustik</button></div><div class="work">
 <section class="pane" id="word-step" aria-labelledby="first"><div class="banner"><h3 id="first" tabindex="-1">Taasta sõnad</h3><p>Pane lillad tähed õigesse järjekorda.</p></div>
@@ -312,6 +385,15 @@ $('reset-dialog').addEventListener('close',()=>{
 for(const p of puzzles){const o=document.createElement('option');o.value=p.num;$('topics').append(o)}
 function navigate(n){if(location.hash!==token(n))location.hash=token(n);open(n)}
 $('topics').addEventListener('change',()=>navigate(Number($('topics').value)));
-window.addEventListener('hashchange',()=>{if(puzzle.num!==activeId())open(activeId())});
-open(activeId());
+window.addEventListener('hashchange',()=>{if(puzzle&&puzzle.num!==activeId())open(activeId())});
+$('cover-image').src=puzzles[0].scene;
+const hasProgress=puzzles.some(p=>{
+ const r=record[p.num];
+ return (Array.isArray(r?.found)&&r.found.length>0)||(Array.isArray(r?.values)&&r.values.some(v=>typeof v==='string'&&v.trim()));
+});
+$('cover-label').textContent=hasProgress?'Jätka':'Alusta';
+$('cover-start').addEventListener('click',()=>{
+ $('winter-cover').hidden=true;$('game').hidden=false;document.body.classList.remove('show-cover');
+ open(activeId());window.scrollTo(0,0);$('game-title').focus({preventScroll:true});
+});
 </script></body></html>

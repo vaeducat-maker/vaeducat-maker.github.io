@@ -44,13 +44,23 @@ async function audit(){
    const page=await ctx.newPage(), errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:'+server.address().port+contract.route+'#teema-02');
+   const act=locator=>width<900?locator.tap():locator.click();
+   assert(await page.locator('#winter-cover').isVisible());
+   assert(!(await page.locator('#game').isVisible()));
+   assert.equal(await page.locator('#cover-label').textContent(),'Alusta');
+   assert.equal((await page.locator('.cover-tiles.end').textContent()).trim(),'UISK');
+   await page.locator('#cover-image').evaluate(e=>e.decode());
+   assert(await page.locator('#cover-start').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight));
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
+   await page.screenshot({path:path.join(evidence,'talv-sonasalat-cover-'+width+'x'+height+'.png')});
+   await act(page.locator('#cover-start'));
+   assert(!(await page.locator('#winter-cover').isVisible()));
    assert.equal(await page.locator('#theme').textContent(),'Talveriided');
    assert.equal(await page.locator('#topics option').count(),10);
    assert.equal(await page.locator('.item').count(),8);
    assert(!(await page.locator('.board').isVisible()));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
    const p=puzzles[1];
-   const act=locator=>width<900?locator.tap():locator.click();
    await page.locator('#answer-0').fill('vale');
    await act(page.locator('#check'));
    assert.equal(await page.locator('#answer-0').getAttribute('aria-invalid'),'true');
@@ -110,7 +120,10 @@ async function audit(){
     }
     assert.equal(await page.locator('.words .done').count(),8);
     assert(await page.locator('#reward').isVisible());
-    await page.reload();assert(await page.locator('#reward').isVisible());
+    await page.reload();
+    assert.equal(await page.locator('#cover-label').textContent(),'Jätka');
+    await act(page.locator('#cover-start'));
+    assert(await page.locator('#reward').isVisible());
     await act(page.locator('#mode-words'));
     assert(await page.locator('#word-step').isVisible());
     await act(page.locator('#mode-grid'));await act(page.getByRole('button',{name:'Järgmine teema'}));
@@ -132,6 +145,8 @@ async function audit(){
    }
   },seed);
   await awardPage.goto('http://127.0.0.1:'+server.address().port+contract.route);
+  assert.equal(await awardPage.locator('#cover-label').textContent(),'Jätka');
+  await awardPage.locator('#cover-start').tap();
   assert.equal(await awardPage.locator('#theme').textContent(),puzzles[9].name);
   assert.equal(await awardPage.locator('#progress').textContent(),'9 / 10 tehtud');
   assert(!(await awardPage.locator('#award-open').isVisible()));
@@ -144,6 +159,7 @@ async function audit(){
   assert.equal(await awardPage.locator('#award-dialog #snow span').count(),30);
   await awardPage.getByRole('button',{name:'Sulge'}).tap();
   await awardPage.reload();
+  await awardPage.locator('#cover-start').tap();
   await awardPage.locator('#award-open').tap();
   assert(await awardPage.locator('#award-dialog[open]').isVisible());
   await awardPage.screenshot({path:path.join(evidence,'talv-sonasalat-diploma-390x844.png')});
@@ -156,6 +172,8 @@ async function audit(){
   await awardPage.getByText('0 / 10 tehtud',{exact:true}).waitFor();
   assert(!(await awardPage.locator('#award-open').isVisible()));
   await awardPage.reload();
+  assert.equal(await awardPage.locator('#cover-label').textContent(),'Alusta');
+  await awardPage.locator('#cover-start').tap();
   assert.equal(await awardPage.locator('#progress').textContent(),'0 / 10 tehtud');
   await awardContext.close();
   console.log('PASS student Sõnasalat: 10 themes, 80 unique answers, 3 viewports, mobile touch, 2-stage solving and progress persistence');
