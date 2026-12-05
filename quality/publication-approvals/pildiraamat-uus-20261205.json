@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "ownerApproval": true,
+  "status": "owner-approved-publication",
+  "changeId": "pildiraamat-uus-20261205",
+  "publicEntry": "index.html",
+  "sourceAudit": "scripts/november-publication-browser-audit.js",
+  "priorHomepage": "8f385bf41932a995a0ee725fbe69404d2b239d9d",
+  "unchangedOutsideUusSha256": "62f53540fe329c5a27d5135dd47c73f393e63f51352565644dc2a534abcd9134",
+  "allowedChangedSharedFiles": {
+    "index.html": "398fa5d1e9938d63f6c64743eae4775a18eabc5e"
+  },
+  "ownerDecision": "Add Talvep\u00e4ev pargis first with its existing silent video, shift the other cards in their current order, and remove only the last Riimikaardid placement from UUS. No change to the materials catalogue or game."
+}

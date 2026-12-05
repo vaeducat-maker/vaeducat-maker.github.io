@@ -224,18 +224,18 @@ async function checkCompetitor() {
         const publicLinks=await page.evaluate(()=>{
           const list=[...document.querySelectorAll('a[href="kirjalik-arvutamine/"]')];
           const catalogCount=document.querySelectorAll('.home-new-stolbiki').length;
-          const decemberSecond=!!document.querySelector('#uus .home-new-grid > article:nth-child(2) a[href="/rahvakalender/detsember/esitlus/"]');
-          const roundingInUus=!!document.querySelector('#uus .home-new-grid > article:nth-child(3)[data-edukass-umardamine] a[href="/games/umardamine/"]');
+          const decemberThird=!!document.querySelector('#uus .home-new-grid > article:nth-child(3) a[href="/rahvakalender/detsember/esitlus/"]');
+          const roundingInUus=!!document.querySelector('#uus .home-new-grid > article:nth-child(4)[data-edukass-umardamine] a[href="/games/umardamine/"]');
           const heroLink=!!document.querySelector('.top-math-promo a[href="kirjalik-arvutamine/"]');
           const uusLink=!!document.querySelector('.home-new-stolbiki a[href="kirjalik-arvutamine/"]');
           const gamesLink=!!document.querySelector('.home-feature-card a[href="kirjalik-arvutamine/"]');
-          const heroAtTop=document.querySelector('main > #uus:first-child .home-new-talv')?.getBoundingClientRect().top<innerHeight;
-          return{count:list.length,newCards:catalogCount,decemberSecond,roundingInUus,heroLink,uusLink,gamesLink,heroAtTop,
+          const heroAtTop=document.querySelector('main > #uus:first-child .home-new-pildiraamat:first-child')?.getBoundingClientRect().top<innerHeight;
+          return{count:list.length,newCards:catalogCount,decemberThird,roundingInUus,heroLink,uusLink,gamesLink,heroAtTop,
             visibleNames:list.map(x=>x.closest('article,.top-math-promo')?.querySelector('h1,h2,h3')?.textContent||'')};
         });
-        note('public-launch','Kirjalik arvutamine remains discoverable in UUS and Mängud beside rounding, with the Talv kit first and December second',
+        note('public-launch','Kirjalik arvutamine remains discoverable in UUS and Mängud beside rounding, after the picture book, Talv kit and December',
           publicLinks.count===2&&publicLinks.newCards===1&&
-          publicLinks.decemberSecond&&publicLinks.roundingInUus&&!publicLinks.heroLink&&publicLinks.uusLink&&publicLinks.gamesLink&&publicLinks.heroAtTop&&
+          publicLinks.decemberThird&&publicLinks.roundingInUus&&!publicLinks.heroLink&&publicLinks.uusLink&&publicLinks.gamesLink&&publicLinks.heroAtTop&&
           publicLinks.visibleNames.every(x=>x.includes('Kirjalik arvutamine')),
           JSON.stringify(publicLinks),'critical');
         const catalog=await page.evaluate(async()=>await(await fetch('/data/catalog.json')).json());

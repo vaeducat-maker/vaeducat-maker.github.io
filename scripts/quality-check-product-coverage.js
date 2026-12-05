@@ -30,10 +30,28 @@ function approvedPictureBooksHomepage(){
      html.split(pictureBooksLink).length!==2)return null;
   return {hash,priorHash:blobHash(Buffer.from(html.replace(pictureBooksLink,'')))};
 }
+function approvedPictureBookUus(){
+  const p=path.join(ROOT,'quality/publication-approvals/pildiraamat-uus-20261205.json');
+  if(!fs.existsSync(p))return false;
+  const r=JSON.parse(fs.readFileSync(p,'utf8'));
+  const prior=JSON.parse(fs.readFileSync(path.join(ROOT,'quality/publication-approvals/pildiraamatud-20261205.json'),'utf8'));
+  const body=fs.readFileSync(path.join(ROOT,'index.html'));
+  const html=body.toString('utf8');
+  const scope=/(<section class="home-new" id="uus"[^>]*>)[\s\S]*?(<\/section>)/;
+  const outside=html.replace(scope,'$1$2');
+  const audit='scripts/november-publication-browser-audit.js';
+  return r.schemaVersion===1&&r.ownerApproval===true&&r.status==='owner-approved-publication'&&
+    r.changeId==='pildiraamat-uus-20261205'&&r.publicEntry==='index.html'&&r.sourceAudit===audit&&
+    prior.ownerApproval===true&&r.priorHomepage===prior.allowedChangedSharedFiles['index.html']&&
+    Object.keys(r.allowedChangedSharedFiles||{}).length===1&&r.allowedChangedSharedFiles['index.html']===blobHash(body)&&
+    scope.test(html)&&r.unchangedOutsideUusSha256===crypto.createHash('sha256').update(outside).digest('hex')&&
+    fs.readFileSync(path.join(ROOT,audit),'utf8').includes('PICTURE_BOOK_UUS_BROWSER_AUDIT');
+}
 function isAuthorizedSharedPublication(file){
   // Owner authorized exactly one homepage menu link for the new section.
   const booksHome=approvedPictureBooksHomepage();
-  if(file==='index.html'&&booksHome)return true;
+  const booksUus=approvedPictureBookUus();
+  if(file==='index.html'&&(booksHome||booksUus))return true;
   // Owner approved the curated UUS homepage order, not changes to any kit or game.
   if(['index.html','home-refresh.js','data/catalog.json'].includes(file)){
     const p=path.join(ROOT,'quality/publication-approvals/talv-uus-20261204.json');
@@ -47,7 +65,7 @@ function isAuthorizedSharedPublication(file){
          Object.keys(signed).length===allowed.length&&
          allowed.every(key=>{
            const body=fs.readFileSync(path.join(ROOT,key));
-           return blobHash(body)===signed[key]||(key==='index.html'&&booksHome?.priorHash===signed[key]);
+           return blobHash(body)===signed[key]||(key==='index.html'&&(booksHome?.priorHash===signed[key]||booksUus));
          })&&fs.readFileSync(path.join(ROOT,audit),'utf8').includes('TALV_UUS_BROWSER_AUDIT'))return true;
     }
   }
