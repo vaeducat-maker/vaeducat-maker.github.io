@@ -45,7 +45,7 @@ const href='https://www.facebook.com/share/1GH4qbcNqL/';
      const vis=e=>{const a=r(e),s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&a.width>0&&a.height>0};
      return {
       buttonVisible:vis(btn),navVisible:vis(nav),linksVisible:links.every(vis),
-      linkCount:links.length,href:btn.href,target:btn.target,
+      linkCount:links.length,linkPaths:links.map(a=>a.getAttribute("href")),linksInBounds:links.every(a=>r(a).left>=-1&&r(a).right<=innerWidth+1),href:btn.href,target:btn.target,
       label:btn.querySelector('.facebook-long')?.textContent,
       shortVisible:vis(btn.querySelector('.facebook-short')),
       longVisible:vis(btn.querySelector('.facebook-long')),
@@ -58,7 +58,9 @@ const href='https://www.facebook.com/share/1GH4qbcNqL/';
     const label=file+' @ '+width+'px: ';
     assert(!result.missing,label+'header elements absent');
     assert(result.buttonVisible&&result.navVisible&&result.linksVisible,label+'button/nav links hidden');
-    assert.equal(result.linkCount,3,label+'navigation link count');
+    assert.equal(result.linkCount,file==='index.html'?4:3,label+'navigation link count');
+    assert(result.linksInBounds,label+'navigation link outside viewport');
+    if(file==='index.html')assert(result.linkPaths.includes('/pildiraamatud/'),label+'missing picture-book navigation');
     assert.equal(result.href,href,label+'incorrect Facebook URL');
     assert.equal(result.target,'_blank',label+'must open new tab');
     assert.equal(result.inBounds,true,label+'button outside sticky header/viewport');

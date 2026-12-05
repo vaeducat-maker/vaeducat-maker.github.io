@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="et">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eaf7ff"><title>Talvepäev pargis · EDUKASS</title>
+<meta name="description" content="Avasta talvist parki ja õpi 15 eestikeelset sõna."><link rel="canonical" href="https://edukass.ee/pildiraamatud/talvepaev-pargis/"><link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box}
+:root{color:#14394a;background:#edf7fc;font-family:system-ui,sans-serif}
+body{margin:0}button{font:inherit}
+main{width:min(100%,1170px);margin:auto;padding:.66rem .68rem 1rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;margin-bottom:.3rem}
+h1{font-size:clamp(1.42rem,4.4vw,2.1rem);margin:0;line-height:1.04;letter-spacing:-.03em}#progress{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap;color:#244c5e;font-size:1.05rem}
+.layout{display:grid;grid-template-areas:'rail' 'art';gap:.55rem;align-items:start}
+.rail{grid-area:rail;min-width:0}
+ .card{min-height:84px;display:grid;grid-template-columns:1fr;align-content:center;gap:.24rem;background:white;border:1px solid #aac8d7;border-radius:.72rem;padding:.53rem .76rem}
+#caption{margin:0;color:#355566;font-weight:650;font-size:.92rem}
+#current{font-size:clamp(1.42rem,5.7vw,2.1rem);line-height:1.04;font-weight:800;letter-spacing:-.02em;color:#173c50;min-height:1em}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+#wordCard{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#caption{grid-column:1}#current{grid-column:1;grid-row:2}
+.head-actions{display:flex;align-items:center;gap:.45rem}
+#intro{min-width:45px;padding:.26rem .54rem;background:#edf7ff;grid-column:2;grid-row:1/3;white-space:nowrap}
+.target.wrong{stroke:#b74d3e;stroke-width:3;stroke-linejoin:round;fill:#d869602f}
+.stamp{pointer-events:none}
+.stamp circle{stroke:#fff;stroke-width:7;filter:drop-shadow(0 5px 7px #173c5060)}
+.stamp .mark{stroke:white;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.stamp.ok circle{fill:#208356}.stamp.wrong circle{fill:#ad4437}
+.stamp .flake{fill:#126895;stroke:white;stroke-width:2;paint-order:stroke;font-size:43px;text-anchor:middle;dominant-baseline:central;animation:burst .68s ease-out both}
+@keyframes burst{from{transform:translate(0,0) scale(.25);opacity:.2}to{transform:translate(var(--x),var(--y));opacity:1}}
+@media(prefers-reduced-motion:reduce){.stamp .flake{animation:none;transform:translate(var(--x),var(--y))}}
+dialog{width:min(calc(100% - 1.25rem),820px);max-height:calc(100dvh - 1.25rem);border:1px solid #b5d3e1;border-radius:1rem;padding:1rem;background:#f7fcff;color:#14394a;box-shadow:0 12px 60px #12334640}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog::backdrop{background:#122c42a6}
+.dialog-head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:.55rem;margin-bottom:.75rem}
+.dialog-head h2{margin:0;font-size:clamp(1.35rem,4vw,2rem)}
+#cards{overflow:auto;overscroll-behavior:contain;min-height:0;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fit,minmax(min(126px,44%),1fr));gap:.55rem}
+#wordBook.single{max-width:380px}.single .vocab figcaption{font-size:1.55rem}
+.vocab{margin:0;text-align:center;background:white;border:1px solid #c8dfe9;border-radius:.72rem;overflow:hidden}
+.vocab svg{display:block;width:100%;height:auto;background:#fff;aspect-ratio:4/3}
+.vocab figcaption{font-size:1.12rem;font-weight:800;padding:.42rem .2rem}
+#backToGame{flex:none;margin-top:.75rem;width:100%;background:#146188;color:white;font-size:1rem}
+@media(min-width:760px) and (orientation:landscape){.vocab figcaption{font-size:1.35rem}}
+.frame{grid-area:art;width:100%;margin-inline:auto;background:#fff;border-radius:.85rem;outline:1px solid #b6d3e2;overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.target{fill:transparent;stroke:none;pointer-events:fill;cursor:pointer;vector-effect:non-scaling-stroke}
+.target:focus-visible{outline:none;stroke:#134562;stroke-width:2;stroke-dasharray:4 4}.target.found{stroke:#186743;stroke-width:2.5;stroke-linejoin:round;fill:#66e8a427}
+.review .target{pointer-events:none}
+.library-back{margin-right:auto;align-self:center;color:#174658;font-size:.88rem;font-weight:700;text-underline-offset:.2em}
+footer{display:flex;align-items:center;justify-content:flex-end;gap:.4rem .55rem;flex-wrap:wrap;margin-top:.38rem}
+button{color:#174658;background:white;border:1px solid #9dbecf;border-radius:.55rem;min-height:44px;padding:.3rem .6rem;font-weight:640;cursor:pointer;font-size:.88rem}
+button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px solid #134562;outline-offset:2px}
+
+#toggleWords,#full{display:none}
+@media(min-width:760px) and (orientation:landscape){
+ main{padding:.75rem 1rem}.layout{grid-template-areas:'art rail';grid-template-columns:minmax(0,1fr) clamp(290px,34vw,440px);gap:clamp(.8rem,2vw,1.65rem)}
+ .frame{width:min(100%, max(340px, calc((100dvh - 119px)*.800285)))}
+ .rail{padding:.95rem;background:#fff9;border:1px solid #bdd6e2;border-radius:1rem}
+ .card{min-height:10rem;padding:1.15rem;gap:.7rem}
+ #caption{font-size:clamp(1.05rem,1.8vw,1.5rem)}
+ #current{font-size:clamp(2rem,4.4vw,3.8rem);overflow-wrap:anywhere}
+ #status{font-size:1.12rem;margin:.75rem .18rem 0}
+ #toggleWords,#full{display:inline-block}body.review .rail{display:none}body.review .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'art'}
+}
+@media(max-width:370px){main{padding-inline:.4rem}}
+:fullscreen{background:#edf7fc;overflow:auto}
+</style><link rel="stylesheet" href="park-ui.css"><link rel="stylesheet" href="finale.css"></head>
+<body><main id="game">
+<section class="cover" id="cover" aria-labelledby="coverTitle">
+<img class="cover-art" src="talvepaev.webp" alt="Talvine park">
+<div class="cover-copy"><p class="cover-brand"><a href="../" style="color:inherit;text-underline-offset:.2em">EDUKASS · Pildiraamatud</a></p><h1 id="coverTitle">Talvepäev pargis</h1><p>Leia pildilt 15 sõna!</p><button class="primary" type="button" id="coverStart">Alusta</button><div class="cover-actions"><button type="button" data-share>Jaga linki</button><button type="button" data-sound aria-label="Lülita heli välja">🔊</button></div></div>
+</section>
+<div id="play" hidden>
+<header><h1>Talvepäev pargis</h1><div class="head-actions"><span id="progress" aria-label="Leitud sõnu"></span><span id="elapsed" aria-label="Mänguaeg" hidden>00:00</span><button type="button" data-sound aria-label="Lülita heli välja">🔊</button></div></header>
+<div class="layout"><aside class="rail" aria-label="Sõnad"><div class="card" id="wordCard"><p id="caption">Leia pildilt:</p><div id="current" aria-live="polite"></div><button id="intro" type="button" aria-haspopup="dialog">Vaata sõnu</button><button id="showFilm" type="button" hidden>Vaata multikat</button></div><p id="status" class="sr-only" role="status"></p></aside>
+<div class="frame"><svg id="stage" viewBox="0 0 1122 1402" aria-label="Talvine park"><image href="talvepaev.webp" width="1122" height="1402" aria-hidden="true"/></svg></div></div>
+<footer><a class="library-back" href="../">Pildiraamatud</a><button type="button" data-share>Jaga linki</button><button id="restart" type="button" disabled>Alusta uuesti</button><button id="toggleWords" type="button" aria-controls="wordCard">Peida sõna</button><button id="full" type="button">Täisekraan</button></footer></div>
+<dialog id="wordBook" aria-labelledby="bookTitle"><div class="dialog-head"><h2 id="bookTitle">Pildisõnastik</h2></div><div id="cards"></div><button id="backToGame" type="button">Tagasi mängu</button></dialog>
+<dialog id="victory" aria-labelledby="winTitle">
+<div class="winter-film" id="winterFilm" aria-hidden="true">
+<svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="film-sky" x2="0" y2="1"><stop stop-color="#173565"/><stop offset=".68" stop-color="#4884b6"/><stop offset="1" stop-color="#83bdc9"/></linearGradient>
+ <linearGradient id="film-snow" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c5e0f2"/></linearGradient>
+ <g id="film-tree" stroke="#255967" stroke-width="4" stroke-linejoin="round"><path d="M-8 128h17v24H-8z" fill="#94664e"/><path d="M0 0 25 43h-10l26 38H24l32 48Q26 144 0 134q-22 12-55-3l30-50h-16l26-38h-10z" fill="#4a8d83"/><path d="M0 0 25 43q-12 8-24-2-12 11-27 4zM-22 59q10 8 22 3 12 6 22 0l17 20q-17 10-39 1-22 11-41 0zm-12 53q19 12 34 3 18 7 32-2l24 16q-29 17-56 5-23 13-55-3z" fill="#e1f4fc"/></g>
+</defs>
+<path fill="url(#film-sky)" d="M0 0h720v410H0z"/>
+<g fill="#e7f7ff" opacity=".8"><circle cx="95" cy="48" r="3"/><circle cx="61" cy="102" r="2"/><circle cx="181" cy="92" r="3"/><circle cx="240" cy="28" r="1.5"/><circle cx="471" cy="43" r="2.5"/><circle cx="680" cy="44" r="3"/><circle cx="589" cy="75" r="2"/><circle cx="112" cy="148" r="1.8"/><circle cx="652" cy="124" r="2.2"/></g>
+<path d="M0 264q101-29 171-12 69-9 141-47 60 43 113 42 86 13 154-8 79-31 141 3v168H0z" fill="#98c7e4"/>
+<g opacity=".86"><use href="#film-tree" transform="translate(158 148) scale(.66)"/><use href="#film-tree" transform="translate(574 172) scale(.62)"/><use href="#film-tree" transform="translate(626 137) scale(.82)"/></g>
+<path d="M0 316q151-73 344-29 123 26 215 5 88-19 161 5v113H0z" fill="url(#film-snow)"/>
+<use href="#film-tree" transform="translate(65 159) scale(.92)"/>
+<use href="#film-tree" transform="translate(694 185) scale(.85)"/>
+<ellipse cx="360" cy="355" rx="91" ry="15" fill="#86b7d5" opacity=".41"/>
+<g transform="translate(358 278) scale(1.13)"><g class="film-snowman" stroke="#45352c" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="m-40-18-47-31-13-18m12 18-21-4m146 35 46-32 19-17m-20 19 24-7" fill="none" stroke="#6b4c39" stroke-width="6.5"/>
+ <ellipse cx="0" cy="34" rx="61" ry="35" fill="url(#film-snow)"/><ellipse cx="0" cy="-10" rx="46" ry="37" fill="url(#film-snow)"/><ellipse cx="0" cy="-65" rx="39" ry="34" fill="url(#film-snow)"/>
+ <path d="M-34-41q38 14 67 0l4 14q-35 15-74 0zM-25-27l-6 44 12 3 13-47m-25 43-2 7m9-7-2 8m8-6-2 8" fill="#e76563" stroke="#763938"/>
+ <g fill="#463125" stroke="none"><circle cx="4" cy="-12" r="4.7"/><circle cx="4" cy="13" r="4.7"/><circle cx="4" cy="41" r="4.7"/></g>
+ <path d="M-20-64q5-10 12 0m21-2q5-9 12-1" stroke-width="3.3" fill="none"/>
+ <path d="M4-59q16-3 32 0-16 8-31 9z" fill="#ff9a48" stroke="#a75b32" stroke-width="2.5"/>
+ <path d="M-15-52q10 11 22 8" fill="none" stroke-width="3.1"/><ellipse cx="-23" cy="-52" rx="6" ry="4" fill="#ed9991" stroke="none"/>
+ <g class="film-hat"><path d="M-31-93l-7-31q21-14 54-12l8 34" fill="#283444"/><path d="m-32-107 53-10 3 12-53 9z" fill="#df6562" stroke="none"/><ellipse cx="0" cy="-98" rx="50" ry="9" transform="rotate(-10 0 -98)" fill="#384454"/></g>
+</g></g>
+<g transform="translate(502 188)"><g class="film-bird" stroke="#40352c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M12 9 39 15 21-1" fill="#536679"/><path d="M-7 11q-5 5-2 8m12-7q-2 4 0 7" fill="none" stroke="#d58339"/>
+ <ellipse rx="23" ry="14" cx="1" cy="1" fill="#f3c45f"/><path d="M-16 1q-15-4-7-17 7-11 20-7Q13-19 10-7Q3 2-16 1z" fill="#536679"/>
+ <path d="m-22-9-11 4 11 3z" fill="#efaa55"/><circle cx="-16" cy="-13" r="3.7" fill="#fff" stroke="none"/><circle cx="-16.8" cy="-13" r="1.65" fill="#322922" stroke="none"/>
+ <path class="film-wing" d="M4-4Q19-24 34-22 31-4 12 6 4 9 4-4z" fill="#778ea1"/>
+</g></g>
+<g fill="#fff" opacity=".84"><path d="M129 285l3 6 7 3-7 2-3 7-2-7-7-2 7-3z"/><path d="M596 301l2 5 6 1-6 2-2 5-2-5-5-2 5-1z"/><path d="M230 345l2 5 6 2-6 2-2 5-2-5-5-2 5-2z"/><path d="M541 350l3 7 7 2-7 3-3 7-2-7-7-3 7-2z"/></g>
+</svg>
+<div id="fireworks"></div><div class="film-cheer">HURRAA!</div>
+</div>
+<div class="win-content"><h2 id="winTitle">Tubli!</h2><p>Leidsid kõik 15 sõna!<br><span id="finalTime" aria-label="Mänguaeg"></span></p>
+<button type="button" class="primary" id="again">Mängi uuesti</button>
+<div class="cover-actions"><button type="button" id="replayFilm">Näita veel</button><button type="button" data-share>Jaga linki</button><button type="button" id="viewPark">Vaata pilti</button></div><p data-share-feedback role="status" hidden></p></div>
+</dialog>
+<dialog id="sharePanel" aria-labelledby="shareTitle"><div class="dialog-head"><h2 id="shareTitle">Jaga linki</h2></div><input id="shareLink" readonly aria-label="Mängu link"><button id="closeShare" type="button">Sulge</button></dialog>
+<p id="shareNotice" role="status" hidden></p>
+</main><script src="park-ui.js"></script><script src="targets.js"></script><script src="card-art.js"></script><script src="game.js"></script></body></html>
