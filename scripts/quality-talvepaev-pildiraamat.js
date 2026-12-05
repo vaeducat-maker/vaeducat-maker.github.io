@@ -52,6 +52,11 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   assert.equal(new URL(phone.url()).pathname,route);
   assert(await phone.locator('#coverStart').isVisible());
   assert(!(await phone.locator('#wordBook').isVisible()));
+  const cueAt=(page,where)=>page.locator(where+' .explore-glow');
+  const coverCue=cueAt(phone,'#coverStage');
+  await coverCue.locator('xpath=self::*[@data-glow-word="koer"]').waitFor({state:'attached'});
+  await coverCue.locator('xpath=self::*[@data-glow-word="kelk"]').waitFor({state:'attached'});
+  assert.equal(await coverCue.getAttribute('aria-hidden'),'true');
   await phone.locator('#cover [data-sound]').click();
   await phone.locator('#coverStart').click();
   assert.equal(await phone.locator('#cards figcaption').count(),15);
@@ -64,7 +69,12 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   };
   const waitWord=word=>phone.waitForFunction(w=>document.querySelector('#current').textContent===w,word);
   await waitWord('ämber');
+  const startCue=cueAt(phone,'#stage');
+  await startCue.locator('xpath=self::*[@data-glow-word="koer"]').waitFor({state:'attached'});
+  assert.equal(await startCue.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+  assert.equal(await phone.locator('#progress').textContent(),'0 / 15');
   await tap('kuusk');
+  assert.equal(await startCue.getAttribute('data-glow-word'),null);
   assert.equal(await phone.locator('.stamp.wrong').count(),1);
   assert.equal(await phone.locator('#progress').textContent(),'0 / 15');
   for(const word of Object.keys(coords).slice(1)){
@@ -93,6 +103,17 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   assert(word.x>art.x+art.width,'Board prompts should be to the right of the poster');
   await board.locator('#toggleWords').click();
   assert(!(await board.locator('#current').isVisible()));
+  const boardCue=cueAt(board,'#stage');
+  await boardCue.locator('xpath=self::*[@data-glow-word="koer"]').waitFor({state:'attached'});
+  await boardCue.locator('xpath=self::*[@data-glow-word="kelk"]').waitFor({state:'attached'});
+  assert.equal(await board.locator('#progress').textContent(),'0 / 15');
+  await board.emulateMedia({reducedMotion:'reduce'});
+  await board.waitForFunction(()=>!document.querySelector('#stage .explore-glow').hasAttribute('data-glow-word'));
+  await board.emulateMedia({reducedMotion:'no-preference'});
+  await boardCue.locator('xpath=self::*[@data-glow-word="koer"]').waitFor({state:'attached'});
+  await board.locator('#toggleWords').click();
+  assert(await board.locator('#current').isVisible());
+  assert.notEqual(await boardCue.getAttribute('data-glow-word'),'ämber');
   console.log('PASS public navigation, 15 words, targeted help, victory replay, and classroom layout');
  }finally{await browser.close();server.close();}
 })().catch(err=>{server.close();console.error(err);process.exitCode=1;});

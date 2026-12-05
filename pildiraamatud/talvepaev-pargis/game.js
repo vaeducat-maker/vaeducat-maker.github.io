@@ -16,7 +16,44 @@ for(const word of STACK)REGIONS[word].forEach((shape,i)=>{
  el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)pick(word,el,e)}});
  targets.push([el,i]);
 });
+const quietMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const exploreWords=[['koer',0],['kelk',0],['lumememm',0],['pink',2],['ämber',0],['müts',0]];
+const coverGlow=makeGlow(byId('coverStage')), stageGlow=makeGlow(stage);
+let hasPicked=false, glowMode=null, glowTimer=0, glowIndex=0;
+function makeGlow(surface){
+ const layer=svg('g',{class:'explore-glow','aria-hidden':'true',hidden:''},surface);
+ return {layer,halo:svg('path',{class:'glow-halo'},layer),edge:svg('path',{class:'glow-edge'},layer)};
+}
+function updateGlow(){
+ const next=document.hidden||quietMotion.matches?null:
+  !cover.hidden?'cover':
+  !book.open&&!lock&&review?'board':
+  !book.open&&!lock&&started&&queue.length&&!hasPicked?'start':null;
+ if(next===glowMode)return;
+ clearTimeout(glowTimer);
+ for(const {layer} of [coverGlow,stageGlow]){
+  layer.setAttribute('hidden','');layer.classList.remove('is-lit');layer.removeAttribute('data-glow-word');
+ }
+ glowMode=next;glowIndex=0;
+ if(!next)return;
+ const cue=next==='cover'?coverGlow:stageGlow;
+ const allowed=next==='start'?exploreWords.filter(([word])=>word!==queue[0]):exploreWords;
+ function cycle(){
+  const [word,index]=allowed[glowIndex++%allowed.length];
+  cue.layer.classList.remove('is-lit');
+  cue.halo.setAttribute('d',REGIONS[word][index]);cue.edge.setAttribute('d',REGIONS[word][index]);
+  cue.layer.setAttribute('data-glow-word',word);
+  cue.layer.removeAttribute('hidden');
+  // Restart the fade on the new outline without changing any hit region.
+  cue.layer.getBoundingClientRect();
+  cue.layer.classList.add('is-lit');
+  glowTimer=setTimeout(cycle,2450);
+ }
+ glowTimer=setTimeout(cycle,350);
+}
+quietMotion.addEventListener('change',updateGlow);
 function draw(){
+ updateGlow();
  const active=queue[0];
  elapsed.hidden=!started||review;
  parkUI.runClock(started&&!review&&!book.open&&!document.hidden&&found.size<order.length);
@@ -49,6 +86,7 @@ function effect(el,event,ok){
 }
 function pick(word,el,event){
  if(!started||review||lock||book.open||!queue.length)return;
+ hasPicked=true;
  const asked=queue[0],ok=word===asked;
  parkUI.play(ok?'ok':'wrong');
  if(ok){found.add(asked);report(found.size===order.length?'Tubli! Leidsid kõik sõnad!':'Õige: '+asked+'!')}
@@ -70,7 +108,7 @@ function pick(word,el,event){
   else if(needsReview)openBook('review',asked);
  },ok?900:1050);
 }
-restart.addEventListener('click',()=>{parkUI.play('tap');parkUI.resetClock();clearFlash();found.clear();missesByWord.clear();queue=order.slice();missed=[];started=false;report('');draw();openBook('study')});
+restart.addEventListener('click',()=>{parkUI.play('tap');parkUI.resetClock();clearFlash();found.clear();missesByWord.clear();queue=order.slice();missed=[];started=false;hasPicked=false;report('');draw();openBook('study')});
 function setReview(next){
  if(lock)return;
  clearFlash();review=next;document.body.classList.toggle('review',review);if(next)report('');draw();
