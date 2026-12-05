@@ -106,17 +106,29 @@ const server=http.createServer((req,res)=>{
    const uus=page.locator('main > #uus:first-child');
    const cards=uus.locator('.home-new-grid > article');
    assert.deepEqual(await cards.locator('h3').allTextContents(),[
-    'Sõnasalat: Talv','Rahvakalender: detsember','Ümardamine – Kristallirännak',
-    'Kirjalik arvutamine','Minu tunniplaanid – 10 kujundust','Riimikaardid'
+    'Talvepäev pargis','Sõnasalat: Talv','Rahvakalender: detsember','Ümardamine – Kristallirännak',
+    'Kirjalik arvutamine','Minu tunniplaanid – 10 kujundust'
    ]);
-   assert.equal(await page.locator('main > .top-december-promo').count(),0,'December only belongs in the second UUS card');
-   const lead=cards.first();
+   assert.equal(await page.locator('main > .top-december-promo').count(),0,'December only belongs in its UUS card');
+   // PICTURE_BOOK_UUS_BROWSER_AUDIT: genuine silent reel and separate direct play.
+   const book=cards.first();
+   const bookReel=book.locator('video');
+   const bookPath='/pildiraamatud/talvepaev-pargis/';
+   assert.equal(await bookReel.locator('source').getAttribute('src'),bookPath+'ulevaade.mp4');
+   assert(await bookReel.evaluate(async v=>{
+    const img=new Image();img.src=v.poster;await img.decode();
+    return img.naturalWidth>0&&v.getBoundingClientRect().top<innerHeight&&v.controls&&v.muted&&v.playsInline&&!v.autoplay;
+   }));
+   assert.equal(await book.getByRole('link',{name:/Ava pildiraamat/}).getAttribute('href'),bookPath);
+   assert.equal((await page.request.get(origin+bookPath+'ulevaade.mp4')).headers()['content-type'],'video/mp4');
+   assert.equal((await page.request.get(origin+'/materials/riimid-preview/')).status(),200);
+   const lead=cards.nth(1);
    const headline=await uus.locator('h1').boundingBox();
    assert(headline&&headline.y<headline.height+height,'UUS should be visible on entry');
    const reel=lead.locator('video.home-talv-reel');
    assert(await reel.evaluate(async v=>{
     const img=new Image();img.src=v.poster;await img.decode();
-    return img.naturalWidth===1080&&v.getBoundingClientRect().top<innerHeight&&v.controls&&v.playsInline&&!v.autoplay&&v.preload==='none'&&v.paused;
+    return img.naturalWidth===1080&&v.controls&&v.playsInline&&!v.autoplay&&v.preload==='none'&&v.paused;
    }));
    const reelPath='/materials/talv-sonasalat-komplekt/ulevaade.mp4?v=hele';
    assert.equal(await reel.locator('source').getAttribute('src'),reelPath);
@@ -127,7 +139,7 @@ const server=http.createServer((req,res)=>{
    const reelSha=require('node:crypto').createHash('sha256').update(await response.body()).digest('hex');
    assert.equal(reelSha,'148fe696bbbe92ab258d8c49df7fc69c0bf0762bb7215e9d145a37943b4b1384');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage must fit the viewport');
-   const december=cards.nth(1);
+   const december=cards.nth(2);
    assert.equal(await december.locator('.home-new-card-copy a[href="/rahvakalender/detsember/esitlus/"]').count(),1);
    assert.equal(await december.locator('iframe').count(),0,'December may not load before the visitor activates it');
    await page.emulateMedia({reducedMotion:'reduce'});
@@ -146,9 +158,9 @@ const server=http.createServer((req,res)=>{
     link.addEventListener('click',event=>event.preventDefault(),{once:true});
     link.click();
    });
-   assert.equal(await cards.nth(1).locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
-   assert.equal(await cards.nth(2).locator('.home-new-card-copy a[href="/games/umardamine/"]').count(),1);
-   assert.equal(await cards.nth(3).locator('a[href="kirjalik-arvutamine/"]').count(),1);
+   assert.equal(await cards.nth(2).locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
+   assert.equal(await cards.nth(3).locator('.home-new-card-copy a[href="/games/umardamine/"]').count(),1);
+   assert.equal(await cards.nth(4).locator('a[href="kirjalik-arvutamine/"]').count(),1);
    assert.equal(await cards.locator('a[href*="hommikulood"]').count(),0);
    if(width===390)await page.screenshot({path:path.join(evidence,'talv-home-uus-390.png')});
    await lead.getByRole('link',{name:/Vaata komplekti/}).click();
