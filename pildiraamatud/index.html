@@ -29,6 +29,12 @@ body.books-page{background:#f4f9fc;color:#173b54}
 .book-action:focus-visible{outline:3px solid #2c81ac;outline-offset:-3px}
 @media(max-width:620px){.book-tile{grid-template-columns:minmax(0,1fr)}.book-copy{grid-row:1}.book-film video{width:min(100%,264px)}}
 </style>
+<!-- Count the book button only, not page or video views. -->
+<script async src="https://plausible.io/js/pa-3mkwYCn93BZZKvx5orDK8.js"></script>
+<script>
+window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+plausible.init({autoCapturePageviews:false});
+</script>
 </head>
 <body class="books-page">
 <header class="site-header"><div class="container header-inner">
@@ -40,7 +46,7 @@ body.books-page{background:#f4f9fc;color:#173b54}
 <div class="books-grid">
 <article class="book-tile">
 <figure class="book-film"><video id="talvepaev-reel" controls muted playsinline preload="none" poster="talvepaev-pargis/video-kaas.webp" width="1080" height="1920" aria-label="Talvepäev pargis. Interaktiivse pildiraamatu tutvustusvideo, 20 sekundit, helita."><source src="talvepaev-pargis/ulevaade.mp4" type="video/mp4"><a href="talvepaev-pargis/ulevaade.mp4">Vaata tutvustusvideot</a></video></figure>
-<div class="book-copy"><span class="books-kicker">15 SÕNA · TASUTA VEEBIS</span><h2>Talvepäev pargis</h2><p>Tutvu sõnadega pildisõnastikus ja leia need lumisest pargist. Kui mõni sõna jääb raskeks, näed selle pilti uuesti.</p><p class="book-devices">Telefonis ja klassi ekraanil.</p><a class="book-action" href="talvepaev-pargis/">Ava pildiraamat</a></div>
+<div class="book-copy"><span class="books-kicker">15 SÕNA · TASUTA VEEBIS</span><h2>Talvepäev pargis</h2><p>Tutvu sõnadega pildisõnastikus ja leia need lumisest pargist. Kui mõni sõna jääb raskeks, näed selle pilti uuesti.</p><p class="book-devices">Telefonis ja klassi ekraanil.</p><a class="book-action" href="talvepaev-pargis/" onclick="if(window.plausible)window.plausible('Talvepaev Pargis Click')">Ava pildiraamat</a></div>
 </article>
 </div>
 </main>

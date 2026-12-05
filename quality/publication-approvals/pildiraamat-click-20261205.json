@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "ownerApproval": true,
+  "status": "owner-approved-publication",
+  "changeId": "pildiraamat-click-20261205",
+  "publicEntry": "index.html",
+  "sourceAudit": "scripts/quality-talvepaev-pildiraamat.js",
+  "priorHomepage": "398fa5d1e9938d63f6c64743eae4775a18eabc5e",
+  "allowedChangedSharedFiles": {
+    "index.html": "82049b0ee0b331eb53455c83ca879962c2647aab"
+  },
+  "ownerDecision": "Count only clicks on Ava pildiraamat in UUS and Pildiraamatud using one Plausible goal. No video or game-start events."
+}
