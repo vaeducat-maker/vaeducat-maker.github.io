@@ -10,6 +10,16 @@ const MAX_STATIC_ASSET_BYTES = 25 * 1024 * 1024;
 const MAX_FREE_PLAN_FILES = 20_000;
 
 const publicFiles = [
+  'pildiraamatud/index.html',
+  'pildiraamatud/talvepaev-pargis/card-art.js',
+  'pildiraamatud/talvepaev-pargis/finale.css',
+  'pildiraamatud/talvepaev-pargis/game.js',
+  'pildiraamatud/talvepaev-pargis/index.html',
+  'pildiraamatud/talvepaev-pargis/park-ui.css',
+  'pildiraamatud/talvepaev-pargis/park-ui.js',
+  'pildiraamatud/talvepaev-pargis/sonapildid.webp',
+  'pildiraamatud/talvepaev-pargis/talvepaev.webp',
+  'pildiraamatud/talvepaev-pargis/targets.js',
   'rahvakalender/detsember/index.html',
   'rahvakalender/detsember/detsember-plakat.webp',
   'rahvakalender/detsember/detsember-teaser.mp4',

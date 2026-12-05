@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "owner-approved-publication",
+  "ownerApproval": true,
+  "changeId": "pildiraamatud-20261205",
+  "publicEntry": "pildiraamatud/index.html",
+  "sourceAudit": "scripts/quality-talvepaev-pildiraamat.js",
+  "allowedChangedSharedFiles": {
+    "index.html": "8f385bf41932a995a0ee725fbe69404d2b239d9d"
+  }
+}

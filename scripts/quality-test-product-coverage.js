@@ -39,6 +39,10 @@ if(winter){
  assert(facebookFollow.passed,
   'POSITIVE CONTROL: owner-approved exact-fingerprint Facebook header change must pass: '+facebookFollow.violations);
 }
+const pictureBook=checkCoverage(['index.html','pildiraamatud/talvepaev-pargis/index.html'],{data});
+assert(pictureBook.passed&&pictureBook.verifiedProducts.includes('pildiraamatud-talvepaev-pargis'),pictureBook.violations.join('\n'));
+assert(!checkCoverage([], {data,inventory:['pildiraamatud/unknown/index.html']}).passed,
+ 'NEGATIVE CONTROL: new picture books require their own audit');
 const talvUus=checkCoverage(['index.html','home-refresh.js','data/catalog.json'],{data});
 assert(talvUus.passed,'Owner-approved curated UUS placement must pass: '+talvUus.violations);
 const shortlink=checkCoverage(['home-refresh.js'],{data});

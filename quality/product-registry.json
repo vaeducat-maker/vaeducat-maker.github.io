@@ -201,6 +201,14 @@
       "acceptance": "verified",
       "sourceContract": "quality/talv-komplekt-acceptance.json",
       "visualAudit": "scripts/quality-talv-komplekt-acceptance.js"
+    },
+    {
+      "id": "pildiraamatud-talvepaev-pargis",
+      "pathPrefix": "pildiraamatud/talvepaev-pargis/",
+      "category": "picture-book",
+      "acceptance": "verified",
+      "sourceContract": "quality/talvepaev-pildiraamat.json",
+      "visualAudit": "scripts/quality-talvepaev-pildiraamat.js"
     }
   ]
 }

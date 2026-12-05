@@ -9,10 +9,31 @@ const assert=require('node:assert/strict');
 const ROOT=path.resolve(__dirname,'..');
 const registryPath=path.join(ROOT,'quality/product-registry.json');
 const registry=JSON.parse(fs.readFileSync(registryPath,'utf8'));
-const candidateRoots=new Set(['games','materials','proov']);
+const candidateRoots=new Set(['games','materials','proov','pildiraamatud']);
 const crypto=require('node:crypto');
 const PUBLIC_ENTRY_APPROVAL='quality/publication-approvals/stolbiki-20261031.json';
+const blobHash=body=>crypto.createHash('sha1').update('blob '+body.length).update(Buffer.from([0])).update(body).digest('hex');
+const pictureBooksLink='      <a href="/pildiraamatud/">Pildiraamatud</a>\n';
+function approvedPictureBooksHomepage(){
+  const recordPath=path.join(ROOT,'quality/publication-approvals/pildiraamatud-20261205.json');
+  if(!fs.existsSync(recordPath))return null;
+  const r=JSON.parse(fs.readFileSync(recordPath,'utf8'));
+  const audit='scripts/quality-talvepaev-pildiraamat.js';
+  const signed=r.allowedChangedSharedFiles||{};
+  const body=fs.readFileSync(path.join(ROOT,'index.html'));
+  const hash=blobHash(body);
+  const html=body.toString('utf8');
+  if(r.schemaVersion!==1||r.ownerApproval!==true||r.status!=='owner-approved-publication'||
+     r.changeId!=='pildiraamatud-20261205'||r.publicEntry!=='pildiraamatud/index.html'||r.sourceAudit!==audit||
+     Object.keys(signed).length!==1||signed['index.html']!==hash||
+     !fs.existsSync(path.join(ROOT,audit))||!fs.readFileSync(path.join(ROOT,audit),'utf8').includes('PICTURE_BOOK_NAVIGATION_AUDIT')||
+     html.split(pictureBooksLink).length!==2)return null;
+  return {hash,priorHash:blobHash(Buffer.from(html.replace(pictureBooksLink,'')))};
+}
 function isAuthorizedSharedPublication(file){
+  // Owner authorized exactly one homepage menu link for the new section.
+  const booksHome=approvedPictureBooksHomepage();
+  if(file==='index.html'&&booksHome)return true;
   // Owner approved the curated UUS homepage order, not changes to any kit or game.
   if(['index.html','home-refresh.js','data/catalog.json'].includes(file)){
     const p=path.join(ROOT,'quality/publication-approvals/talv-uus-20261204.json');
@@ -26,7 +47,7 @@ function isAuthorizedSharedPublication(file){
          Object.keys(signed).length===allowed.length&&
          allowed.every(key=>{
            const body=fs.readFileSync(path.join(ROOT,key));
-           return crypto.createHash('sha1').update('blob '+body.length).update(Buffer.from([0])).update(body).digest('hex')===signed[key];
+           return blobHash(body)===signed[key]||(key==='index.html'&&booksHome?.priorHash===signed[key]);
          })&&fs.readFileSync(path.join(ROOT,audit),'utf8').includes('TALV_UUS_BROWSER_AUDIT'))return true;
     }
   }
@@ -320,7 +341,7 @@ function changedFiles(){
   return changed.trim().split('\n').filter(Boolean);
 }
 function inventoryFiles(){
-  return git(['ls-files','games','materials','proov']).trim().split('\n').filter(Boolean);
+  return git(['ls-files','games','materials','proov','pildiraamatud']).trim().split('\n').filter(Boolean);
 }
 function main(){
   const flags=new Set(process.argv.slice(2));
