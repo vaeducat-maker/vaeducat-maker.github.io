@@ -30,12 +30,27 @@ function approvedPictureBooksHomepage(){
      html.split(pictureBooksLink).length!==2)return null;
   return {hash,priorHash:blobHash(Buffer.from(html.replace(pictureBooksLink,'')))};
 }
+function beforeApprovedPictureBookClick(body){
+  const p=path.join(ROOT,'quality/publication-approvals/pildiraamat-click-20261205.json');
+  if(!fs.existsSync(p))return body;
+  const r=JSON.parse(fs.readFileSync(p,'utf8'));
+  const audit='scripts/quality-talvepaev-pildiraamat.js';
+  const link='<a class="home-text-link" href="/pildiraamatud/talvepaev-pargis/"';
+  const tracked=link+` onclick="if(window.plausible)window.plausible('Talvepaev Pargis Click')">`;
+  const html=body.toString('utf8');
+  if(r.schemaVersion!==1||r.ownerApproval!==true||r.status!=='owner-approved-publication'||
+     r.changeId!=='pildiraamat-click-20261205'||r.publicEntry!=='index.html'||r.sourceAudit!==audit||
+     Object.keys(r.allowedChangedSharedFiles||{}).length!==1||r.allowedChangedSharedFiles['index.html']!==blobHash(body)||
+     html.split(tracked).length!==2||!fs.readFileSync(path.join(ROOT,audit),'utf8').includes('PICTURE_BOOK_CLICK_AUDIT'))return body;
+  const prior=Buffer.from(html.replace(tracked,link+'>'));
+  return blobHash(prior)===r.priorHomepage?prior:body;
+}
 function approvedPictureBookUus(){
   const p=path.join(ROOT,'quality/publication-approvals/pildiraamat-uus-20261205.json');
   if(!fs.existsSync(p))return false;
   const r=JSON.parse(fs.readFileSync(p,'utf8'));
   const prior=JSON.parse(fs.readFileSync(path.join(ROOT,'quality/publication-approvals/pildiraamatud-20261205.json'),'utf8'));
-  const body=fs.readFileSync(path.join(ROOT,'index.html'));
+  const body=beforeApprovedPictureBookClick(fs.readFileSync(path.join(ROOT,'index.html')));
   const html=body.toString('utf8');
   const scope=/(<section class="home-new" id="uus"[^>]*>)[\s\S]*?(<\/section>)/;
   const outside=html.replace(scope,'$1$2');

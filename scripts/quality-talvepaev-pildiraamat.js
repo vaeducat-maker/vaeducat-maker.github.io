@@ -38,6 +38,18 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   const phone=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   await phone.route(url=>url.origin!==origin,r=>r.abort());
   const errors=[];phone.on('pageerror',err=>errors.push(err.message));
+  // PICTURE_BOOK_CLICK_AUDIT: replace the analytics collector in the browser.
+  const analytics=[], opts=[];
+  await phone.exposeFunction('recordBookClick',(name)=>analytics.push(name));
+  await phone.exposeFunction('recordAnalyticsInit',(settings)=>opts.push(settings??null));
+  await phone.addInitScript(()=>{
+   window.plausible=(name)=>window.recordBookClick(name);
+   window.plausible.init=settings=>window.recordAnalyticsInit(settings);
+  });
+  await phone.goto(origin+'/');
+  await phone.locator('#uus').getByRole('link',{name:'Ava pildiraamat'}).click();
+  assert.equal(new URL(phone.url()).pathname,route);
+  assert.deepEqual(analytics.splice(0),['Talvepaev Pargis Click']);
   await phone.goto(origin+'/');
   await phone.getByRole('navigation',{name:'Põhinavigatsioon'}).getByRole('link',{name:'Pildiraamatud'}).click();
   assert.equal(new URL(phone.url()).pathname,section);
@@ -48,7 +60,10 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   const media=await phone.request.get(new URL(filmSrc,phone.url()).href);
   assert(media.ok()&&media.headers()['content-type']==='video/mp4');
   assert((await media.body()).length>100000);
+  assert.deepEqual(analytics,[],'Loading the collection or its video must not send a custom event');
+  assert.deepEqual(opts.at(-1),{autoCapturePageviews:false});
   await phone.getByRole('link',{name:'Ava pildiraamat',exact:true}).click();
+  assert.deepEqual(analytics,['Talvepaev Pargis Click']);
   assert.equal(new URL(phone.url()).pathname,route);
   assert(await phone.locator('#coverStart').isVisible());
   assert(!(await phone.locator('#wordBook').isVisible()));
@@ -101,6 +116,7 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   await phone.locator('#viewPark').click();
   await phone.locator('#showFilm').click();
   assert(await phone.locator('#victory').isVisible());
+  assert.deepEqual(analytics,['Talvepaev Pargis Click'],'No event on game start, hints or answers');
   assert.deepEqual(errors,[]);
   const board=await browser.newPage({viewport:{width:1440,height:900}});
   await board.emulateMedia({reducedMotion:'reduce'});
