@@ -20,7 +20,7 @@ for(const [file, hash] of Object.entries(contract.files)){
 }
 if(process.argv.includes('--source-only')){console.log('PASS picture-book source contract');process.exit(0);}
 const {chromium}=require('playwright');
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.mp4':'video/mp4'};
 const server=http.createServer((req,res)=>{
  let name=new URL(req.url,'http://127.0.0.1').pathname;
  if(name.endsWith('/'))name+='index.html';
@@ -41,6 +41,13 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   await phone.goto(origin+'/');
   await phone.getByRole('navigation',{name:'Põhinavigatsioon'}).getByRole('link',{name:'Pildiraamatud'}).click();
   assert.equal(new URL(phone.url()).pathname,section);
+  const film=phone.locator('#talvepaev-reel');
+  assert(await film.isVisible());
+  assert.equal(await film.getAttribute('poster'),'talvepaev-pargis/video-kaas.webp');
+  const filmSrc=await film.locator('source').getAttribute('src');
+  const media=await phone.request.get(new URL(filmSrc,phone.url()).href);
+  assert(media.ok()&&media.headers()['content-type']==='video/mp4');
+  assert((await media.body()).length>100000);
   await phone.getByRole('link',{name:'Ava pildiraamat',exact:true}).click();
   assert.equal(new URL(phone.url()).pathname,route);
   assert(await phone.locator('#coverStart').isVisible());

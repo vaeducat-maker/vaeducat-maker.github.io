@@ -20,6 +20,8 @@ const publicFiles = [
   'pildiraamatud/talvepaev-pargis/sonapildid.webp',
   'pildiraamatud/talvepaev-pargis/talvepaev.webp',
   'pildiraamatud/talvepaev-pargis/targets.js',
+  'pildiraamatud/talvepaev-pargis/ulevaade.mp4',
+  'pildiraamatud/talvepaev-pargis/video-kaas.webp',
   'rahvakalender/detsember/index.html',
   'rahvakalender/detsember/detsember-plakat.webp',
   'rahvakalender/detsember/detsember-teaser.mp4',
