@@ -4,7 +4,7 @@
   "page": "pildiraamatud/talvepaev-pargis/index.html",
   "route": "/pildiraamatud/talvepaev-pargis/",
   "files": {
-    "pildiraamatud/index.html": "356f3bb9c0d56bc5d0f4a931bd67cf08a6d833ca346a2c4c745cb3c9703c3c72",
+    "pildiraamatud/index.html": "c3c6d3e7dac530fce167a43334826ac3726b91808c6cc1c62c35317de73dce9c",
     "pildiraamatud/talvepaev-pargis/card-art.js": "d7f9461f289a5e3b2fd5f964adfbf1f877c9f1cd6b2faada5b60cd54524f1a30",
     "pildiraamatud/talvepaev-pargis/finale.css": "81c01941cabb709cc9878f050e37025e40aba4a96cf49fc7ecc7cf9ebca366f8",
     "pildiraamatud/talvepaev-pargis/game.js": "07869a3cfda6332db407af27f3073a528d6dd64db07d05886cce9e173b2bcc37",
@@ -13,6 +13,8 @@
     "pildiraamatud/talvepaev-pargis/park-ui.js": "f2799c7cc056676bd7ab3290d051f8b6a8984cb1a960ed643706e434c08582c8",
     "pildiraamatud/talvepaev-pargis/sonapildid.webp": "0c70e6e669061b3a0cd1b9a6cfa32c40b1794d3fcfbfb446c23e85c4ba96d320",
     "pildiraamatud/talvepaev-pargis/talvepaev.webp": "ac0f93a7b72fce8238a9b842e24a2e689a17e86447a363a25fef07bda707917a",
-    "pildiraamatud/talvepaev-pargis/targets.js": "1ff09e9b574025da43a6043c14f276786403bd40346f61459a9613db35524e98"
+    "pildiraamatud/talvepaev-pargis/targets.js": "1ff09e9b574025da43a6043c14f276786403bd40346f61459a9613db35524e98",
+    "pildiraamatud/talvepaev-pargis/ulevaade.mp4": "37ee5759493f3535db25ff1817bdb7760d84837be33e8a1238f0752adff7ea90",
+    "pildiraamatud/talvepaev-pargis/video-kaas.webp": "4ebbf7116a36dd8f2d8a75a1b2416f31908c06734b9f391af50e80f71b03ab49"
   }
 }

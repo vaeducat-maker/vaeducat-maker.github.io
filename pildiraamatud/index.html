@@ -17,16 +17,17 @@ body.books-page{background:#f4f9fc;color:#173b54}
 .books-intro p{max-width:570px;font-size:clamp(1rem,2.2vw,1.28rem);line-height:1.55;margin:.8rem 0 0;color:#3d5d70}
 .books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:1.15rem;padding-bottom:clamp(42px,8vw,95px)}
 .book-tile{min-width:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#fff;border:1px solid #d5e6ee;border-radius:26px;overflow:hidden;box-shadow:0 12px 35px #224c6512}
-.book-art{display:block;background:#d1ebfa}
-.book-art img{display:block;width:100%;height:100%;aspect-ratio:1.13;object-fit:cover;object-position:center 55%}
+.book-film{margin:0;display:grid;place-items:center;min-width:0;padding:clamp(.65rem,2.4vw,1.3rem);background:linear-gradient(150deg,#d9eef8,#cbe6f5)}
+.book-film video{display:block;width:min(100%,276px);height:auto;aspect-ratio:9/16;border-radius:14px;background:#1a3b54;box-shadow:0 12px 30px #224c6533}
+.book-film video:focus-visible{outline:3px solid #166487;outline-offset:3px}
 .book-copy{padding:clamp(1.05rem,3.8vw,2.6rem);align-self:center}
 .book-copy h2{color:#173b54;font-size:clamp(1.6rem,4vw,2.85rem);letter-spacing:-.035em;line-height:1.07;margin:.52rem 0}
 .book-copy p{color:#3d5d70;line-height:1.55;margin:.7rem 0}
 .book-copy .book-devices{font-size:.92rem;font-weight:680}
 .book-action{display:inline-flex;align-items:center;min-height:44px;background:#166487;color:#fff;text-decoration:none;padding:.55rem .95rem;border-radius:.72rem;font-weight:800;margin-top:.4rem}
 .book-action:hover{background:#0f526f;color:#fff}
-.book-action:focus-visible,.book-art:focus-visible{outline:3px solid #2c81ac;outline-offset:-3px}
-@media(max-width:620px){.book-tile{grid-template-columns:minmax(0,1fr)}.book-art img{height:auto;max-height:430px;aspect-ratio:1.26}}
+.book-action:focus-visible{outline:3px solid #2c81ac;outline-offset:-3px}
+@media(max-width:620px){.book-tile{grid-template-columns:minmax(0,1fr)}.book-copy{grid-row:1}.book-film video{width:min(100%,264px)}}
 </style>
 </head>
 <body class="books-page">
@@ -38,11 +39,25 @@ body.books-page{background:#f4f9fc;color:#173b54}
 <section class="books-intro"><span class="books-kicker">EDUKASSI PILDIRAAMATUD</span><h1>Pildiraamatud</h1><p>Vaata pilti, avasta eesti keele sõnu ja leia pildilt üles, mida need tähendavad.</p></section>
 <div class="books-grid">
 <article class="book-tile">
-<a class="book-art" href="talvepaev-pargis/" aria-label="Ava pildiraamat Talvepäev pargis"><img src="talvepaev-pargis/talvepaev.webp" alt="Lapsed mängivad lumises pargis" width="1122" height="1402"></a>
-<div class="book-copy"><span class="books-kicker">15 SÕNA · TASUTA</span><h2>Talvepäev pargis</h2><p>Tutvu sõnadega pildisõnastikus ja leia need lumisest pargist. Kui mõni sõna jääb raskeks, näed selle pilti uuesti.</p><p class="book-devices">Telefonis ja klassi ekraanil.</p><a class="book-action" href="talvepaev-pargis/">Ava pildiraamat</a></div>
+<figure class="book-film"><video id="talvepaev-reel" controls muted playsinline preload="none" poster="talvepaev-pargis/video-kaas.webp" width="1080" height="1920" aria-label="Talvepäev pargis. Interaktiivse pildiraamatu tutvustusvideo, 20 sekundit, helita."><source src="talvepaev-pargis/ulevaade.mp4" type="video/mp4"><a href="talvepaev-pargis/ulevaade.mp4">Vaata tutvustusvideot</a></video></figure>
+<div class="book-copy"><span class="books-kicker">15 SÕNA · TASUTA VEEBIS</span><h2>Talvepäev pargis</h2><p>Tutvu sõnadega pildisõnastikus ja leia need lumisest pargist. Kui mõni sõna jääb raskeks, näed selle pilti uuesti.</p><p class="book-devices">Telefonis ja klassi ekraanil.</p><a class="book-action" href="talvepaev-pargis/">Ava pildiraamat</a></div>
 </article>
 </div>
 </main>
 <footer class="site-footer"><div class="container footer-inner"><div class="footer-note">© 2026 EDUKASS · <a href="/privaatsus/">Privaatsus</a></div></div></footer>
+<script>
+(() => {
+  const film=document.getElementById('talvepaev-reel');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduced.matches||!('IntersectionObserver' in window))return;
+  film.muted=true;
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.6))return;
+    observer.disconnect();
+    if(!reduced.matches)film.play().catch(()=>{});
+  },{threshold:.6});
+  observer.observe(film);
+})();
+</script>
 </body>
 </html>
