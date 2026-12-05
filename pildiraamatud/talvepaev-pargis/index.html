@@ -63,10 +63,24 @@ button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px soli
 }
 @media(max-width:370px){main{padding-inline:.4rem}}
 :fullscreen{background:#edf7fc;overflow:auto}
-</style><link rel="stylesheet" href="park-ui.css?v=glow1"><link rel="stylesheet" href="finale.css"></head>
+</style><link rel="stylesheet" href="park-ui.css?v=demo1"><link rel="stylesheet" href="finale.css"></head>
 <body><main id="game">
 <section class="cover" id="cover" aria-labelledby="coverTitle">
-<svg class="cover-art" id="coverStage" viewBox="0 0 1122 1402" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Talvine park"><image href="talvepaev.webp" width="1122" height="1402" aria-hidden="true"/></svg>
+<svg class="cover-art" id="coverStage" viewBox="0 0 1122 1402" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Talvine park"><image id="coverParkArt" href="talvepaev.webp" width="1122" height="1402" aria-hidden="true"/>
+<g class="cover-demo" aria-hidden="true">
+ <defs><clipPath id="coverSledClip" clipPathUnits="userSpaceOnUse"><path id="coverSledShape"/></clipPath></defs>
+ <g class="demo-sled"><g clip-path="url(#coverSledClip)"><use href="#coverParkArt"/></g></g>
+ <g transform="translate(849 455)">
+  <circle class="demo-ring" r="20" fill="none" stroke="#fff4a8" stroke-width="8"/>
+  <g class="demo-hand">
+   <path d="M1 1Q7-6 14 2L38 32V24Q39 14 48 16Q54 16 58 23Q62 17 70 20Q76 22 77 30Q83 24 90 28Q97 31 97 41L98 64Q99 81 89 92L87 107H46L43 93Q33 88 22 73L10 57Q6 48 13 44Q19 40 26 46L35 53L2 15Q-5 7 1 1Z" fill="#fffdf3" stroke="#123b55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+ </g>
+ <g class="demo-word" transform="translate(850 337)">
+  <path d="M-91-46H91Q110-46 110-27V22Q110 41 91 41H26L9 60 2 41H-91Q-110 41-110 22V-27Q-110-46-91-46Z" fill="#fff5c3" stroke="#163e53" stroke-width="6" stroke-linejoin="round"/>
+  <text x="0" y="16" text-anchor="middle" fill="#173c50" font-size="56" font-weight="850">kelk</text>
+ </g>
+</g></svg>
 <div class="cover-copy"><p class="cover-brand"><a href="../" style="color:inherit;text-underline-offset:.2em">EDUKASS · Pildiraamatud</a></p><h1 id="coverTitle">Talvepäev pargis</h1><p>Leia pildilt 15 sõna!</p><button class="primary" type="button" id="coverStart">Alusta</button><div class="cover-actions"><button type="button" data-share>Jaga linki</button><button type="button" data-sound aria-label="Lülita heli välja">🔊</button></div></div>
 </section>
 <div id="play" hidden>
@@ -117,4 +131,4 @@ button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px soli
 </dialog>
 <dialog id="sharePanel" aria-labelledby="shareTitle"><div class="dialog-head"><h2 id="shareTitle">Jaga linki</h2></div><input id="shareLink" readonly aria-label="Mängu link"><button id="closeShare" type="button">Sulge</button></dialog>
 <p id="shareNotice" role="status" hidden></p>
-</main><script src="park-ui.js"></script><script src="targets.js"></script><script src="card-art.js"></script><script src="game.js?v=glow1"></script></body></html>
+</main><script src="park-ui.js"></script><script src="targets.js"></script><script src="card-art.js"></script><script src="game.js?v=demo1"></script></body></html>
