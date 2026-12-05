@@ -63,10 +63,10 @@ button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px soli
 }
 @media(max-width:370px){main{padding-inline:.4rem}}
 :fullscreen{background:#edf7fc;overflow:auto}
-</style><link rel="stylesheet" href="park-ui.css"><link rel="stylesheet" href="finale.css"></head>
+</style><link rel="stylesheet" href="park-ui.css?v=glow1"><link rel="stylesheet" href="finale.css"></head>
 <body><main id="game">
 <section class="cover" id="cover" aria-labelledby="coverTitle">
-<img class="cover-art" src="talvepaev.webp" alt="Talvine park">
+<svg class="cover-art" id="coverStage" viewBox="0 0 1122 1402" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Talvine park"><image href="talvepaev.webp" width="1122" height="1402" aria-hidden="true"/></svg>
 <div class="cover-copy"><p class="cover-brand"><a href="../" style="color:inherit;text-underline-offset:.2em">EDUKASS · Pildiraamatud</a></p><h1 id="coverTitle">Talvepäev pargis</h1><p>Leia pildilt 15 sõna!</p><button class="primary" type="button" id="coverStart">Alusta</button><div class="cover-actions"><button type="button" data-share>Jaga linki</button><button type="button" data-sound aria-label="Lülita heli välja">🔊</button></div></div>
 </section>
 <div id="play" hidden>
@@ -117,4 +117,4 @@ button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:2px soli
 </dialog>
 <dialog id="sharePanel" aria-labelledby="shareTitle"><div class="dialog-head"><h2 id="shareTitle">Jaga linki</h2></div><input id="shareLink" readonly aria-label="Mängu link"><button id="closeShare" type="button">Sulge</button></dialog>
 <p id="shareNotice" role="status" hidden></p>
-</main><script src="park-ui.js"></script><script src="targets.js"></script><script src="card-art.js"></script><script src="game.js"></script></body></html>
+</main><script src="park-ui.js"></script><script src="targets.js"></script><script src="card-art.js"></script><script src="game.js?v=glow1"></script></body></html>
