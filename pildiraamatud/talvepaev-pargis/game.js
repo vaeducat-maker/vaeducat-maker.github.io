@@ -18,25 +18,31 @@ for(const word of STACK)REGIONS[word].forEach((shape,i)=>{
 });
 const quietMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const exploreWords=[['koer',0],['kelk',0],['lumememm',0],['pink',2],['ämber',0],['müts',0]];
-const coverGlow=makeGlow(byId('coverStage')), stageGlow=makeGlow(stage);
+const stageGlow=makeGlow(stage);
+byId('coverSledShape').setAttribute('d',REGIONS.kelk[0]);
+function startCoverDemo(){
+ if(!cover.hidden)cover.classList.add('demo-ready');
+}
+if(document.readyState==='complete')startCoverDemo();
+else window.addEventListener('load',startCoverDemo,{once:true});
 let hasPicked=false, glowMode=null, glowTimer=0, glowIndex=0;
 function makeGlow(surface){
  const layer=svg('g',{class:'explore-glow','aria-hidden':'true',hidden:''},surface);
  return {layer,halo:svg('path',{class:'glow-halo'},layer),edge:svg('path',{class:'glow-edge'},layer)};
 }
 function updateGlow(){
- const next=document.hidden||quietMotion.matches?null:
-  !cover.hidden?'cover':
+ const next=document.hidden||quietMotion.matches||!cover.hidden?null:
   !book.open&&!lock&&review?'board':
   !book.open&&!lock&&started&&queue.length&&!hasPicked?'start':null;
  if(next===glowMode)return;
  clearTimeout(glowTimer);
- for(const {layer} of [coverGlow,stageGlow]){
+ {
+  const {layer}=stageGlow;
   layer.setAttribute('hidden','');layer.classList.remove('is-lit');layer.removeAttribute('data-glow-word');
  }
  glowMode=next;glowIndex=0;
  if(!next)return;
- const cue=next==='cover'?coverGlow:stageGlow;
+ const cue=stageGlow;
  const allowed=next==='start'?exploreWords.filter(([word])=>word!==queue[0]):exploreWords;
  function cycle(){
   const [word,index]=allowed[glowIndex++%allowed.length];

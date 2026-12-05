@@ -33,3 +33,41 @@
 .explore-glow.is-lit{animation:explore-breathe 1.95s ease-in-out both}
 @keyframes explore-breathe{0%,100%{opacity:0}32%,62%{opacity:.94}}
 @media(prefers-reduced-motion:reduce){.explore-glow{display:none!important}}
+
+
+/* A single visual example on the cover; never intercepts the Start button. */
+.cover-demo{pointer-events:none}
+.demo-hand,.demo-ring,.demo-word,.demo-sled{opacity:0}
+.demo-ready .demo-hand{animation:cover-tap 4.65s ease-in-out .36s both}
+.demo-ready .demo-ring{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 1px 3px #153d66);animation:cover-ring 4.65s ease-out .36s both}
+.demo-ready .demo-word{animation:cover-word 4.65s ease-out .36s both}
+.demo-ready .demo-sled{transform-origin:850px 433px;animation:cover-sled 4.65s ease-in-out .36s both}
+@keyframes cover-tap{
+ 0%,6%{opacity:0;transform:translate(155px,95px) scale(1.05)}
+ 16%{opacity:1}
+ 31%{opacity:1;transform:translate(0,0) scale(1.07)}
+ 35%{opacity:1;transform:translate(0,0) scale(.91)}
+ 43%{opacity:1;transform:translate(9px,12px) scale(1.05)}
+ 56%,100%{opacity:0;transform:translate(115px,88px)}
+}
+@keyframes cover-ring{
+ 0%,32%{opacity:0;transform:scale(.62)}
+ 36%{opacity:1;transform:scale(1.05)}
+ 49%,100%{opacity:0;transform:scale(2.45)}
+}
+@keyframes cover-sled{
+ 0%,32%,44%,100%{opacity:0;transform:none}
+ 33%{opacity:1;transform:none}
+ 36%{opacity:1;transform:translateY(-5px) rotate(-2.2deg)}
+ 40%{opacity:1;transform:translateY(2px) rotate(1.3deg)}
+ 43%{opacity:1;transform:none}
+}
+@keyframes cover-word{
+ 0%,34%{opacity:0}
+ 41%,86%{opacity:1}
+ 100%{opacity:0}
+}
+/* For reduced motion, skip the animated example. */
+@media(prefers-reduced-motion:reduce){
+ .demo-ready .demo-hand,.demo-ready .demo-ring,.demo-ready .demo-sled,.demo-ready .demo-word{animation:none}
+}

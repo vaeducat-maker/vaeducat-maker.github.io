@@ -53,10 +53,18 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   assert(await phone.locator('#coverStart').isVisible());
   assert(!(await phone.locator('#wordBook').isVisible()));
   const cueAt=(page,where)=>page.locator(where+' .explore-glow');
-  const coverCue=cueAt(phone,'#coverStage');
-  await coverCue.locator('xpath=self::*[@data-glow-word="koer"]').waitFor({state:'attached'});
-  await coverCue.locator('xpath=self::*[@data-glow-word="kelk"]').waitFor({state:'attached'});
-  assert.equal(await coverCue.getAttribute('aria-hidden'),'true');
+  await phone.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.demo-hand')).opacity)>.6);
+  await phone.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.demo-word')).opacity)>.85);
+  const demo = await phone.locator('#coverStage .demo-word text').evaluate(el=>{
+   const b=el.getBoundingClientRect(), art=document.querySelector('#coverStage').getBoundingClientRect();
+   return {text:el.textContent,fits:b.left>=art.left&&b.right<=art.right&&b.top>=art.top&&b.bottom<=art.bottom,pixels:b.height};
+  });
+  assert.equal(demo.text,'kelk');
+  assert(demo.fits&&demo.pixels>=17,JSON.stringify(demo));
+  assert.equal(await phone.locator('#coverStage #coverSledShape').evaluate(el=>el.getAttribute('d')===REGIONS.kelk[0]),true);
+  assert.equal(await phone.locator('#coverStage .cover-demo').getAttribute('aria-hidden'),'true');
+  await phone.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.demo-word')).opacity)===0);
+  assert.equal(await phone.locator('#cover .demo-word').evaluate(el=>getComputedStyle(el).animationIterationCount),'1');
   await phone.locator('#cover [data-sound]').click();
   await phone.locator('#coverStart').click();
   assert.equal(await phone.locator('#cards figcaption').count(),15);
@@ -95,7 +103,10 @@ const coords={ämber:[414,782],koer:[330,372],lumememm:[290,700],kelk:[849,455],
   assert(await phone.locator('#victory').isVisible());
   assert.deepEqual(errors,[]);
   const board=await browser.newPage({viewport:{width:1440,height:900}});
+  await board.emulateMedia({reducedMotion:'reduce'});
   await board.goto(origin+route);
+  assert.equal(await board.locator('.demo-hand').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await board.emulateMedia({reducedMotion:'no-preference'});
   await board.locator('#coverStart').click();
   await board.locator('#backToGame').click();
   assert(await board.locator('#full').isVisible());
