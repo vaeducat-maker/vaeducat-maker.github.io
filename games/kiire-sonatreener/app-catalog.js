@@ -12,7 +12,8 @@ window.EDUKASS_CATALOG=[
     {kind:"custom",handler:"inimeneTervisLesson",title:"Урок 1 — Tervis · 03.10.26",meta:"4 карточки"},
     {kind:"custom",handler:"inimeneTervisenaitajadLesson",title:"Урок 2 — Tervisenäitajad",meta:"Задание A · переводы · 15 карточек в обе стороны"},
     {kind:"custom",handler:"inimeneKontrollLesson",title:"Урок 3 — Kontrolltöö: tervis ja stress",meta:"4 темы · скрытый перевод · 23 карточки"},
-    {kind:"custom",handler:"inimeneToitumineLesson",title:"2.4. Toitumist mõjutavad tegurid",meta:"5 предложений · скрытый перевод · 19 карточек"}
+    {kind:"custom",handler:"inimeneToitumineLesson",title:"2.4. Toitumist mõjutavad tegurid",meta:"5 предложений · скрытый перевод · 19 карточек"},
+    {kind:"custom",handler:"inimeneMenuLesson",title:"Урок 5 — Tervislik päeva- ja nädalamenüü",meta:"Конспект · правило тарелки · скрытый перевод"}
   ]},
   {id:"eesti-keel",label:"Eesti keel",icon:"📝",lessons:[
     {kind:"core",lang:"et",topic:"eesti-keel-1"},
@@ -63,3 +64,34 @@ window.EDUKASS_CATALOG=[
   ]},
   {id:"ajalugu",label:"Ajalugu",icon:"🏺",lessons:[{kind:"custom",handler:"historyAjastud",title:"Ajastud",meta:"12 карточек · 3 тренировки"}]}
 ];
+
+;(() => {
+  const theory=[["Päevas peab olema 3 põhitoidukorda ja 1–3 oodet.","В день должно быть 3 основных приёма пищи и 1–3 перекуса."],["Toidu seedimiseks kulub 4–6 tundi.","Переваривание пищи занимает 4–6 часов."],["Hommikusöök annab umbes veerandi päevasest energiast.","Завтрак даёт примерно четверть дневной энергии."],["Lõunasöök annab umbes kolmandiku päevasest energiast.","Обед даёт примерно треть дневной энергии."],["Õhtusöök annab veerandi kuni kolmandiku päevasest energiast.","Ужин даёт от четверти до трети дневной энергии."],["Mida tugevam on eine, seda unisem on inimene.","Чем сытнее приём пищи, тем сонливее человек."],["Tühja ega täis kõhuga ei soovitata trenni teha.","Не рекомендуется тренироваться на пустой или полный желудок."]];
+  const plate=[["Pool taldrikust – köögiviljad.","Половина тарелки — овощи."],["Veerand taldrikust – kartul, riis või makaronid.","Четверть тарелки — картофель, рис или макароны."],["Veerand taldrikust – liha, kana või kala.","Четверть тарелки — мясо, курица или рыба."]];
+  window.EDUKASS_LESSONS=window.EDUKASS_LESSONS||{};
+  window.EDUKASS_LESSONS.inimeneMenuLesson=function(){
+    const card=document.getElementById('card'), library=document.getElementById('libraryBtn');
+    if(!card||!library)return;
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+    const restart=document.getElementById('restart');if(restart)restart.hidden=true;
+    library.hidden=false;
+    for(const id of ['tabEt','tabDe']){const el=document.getElementById(id);if(el)el.disabled=false;}
+    const review=document.getElementById('reviewBtn');if(review)review.hidden=true;
+    set('counter','');set('pill','👤 Inimeseõpetus');set('sub','Урок 5 · Контрольная 11.12.2026');
+    card.innerHTML='<div class="text-lesson"><div class="topic-intro text-lesson-head"><div class="topic-kicker">👤 Inimeseõpetus · Урок 5</div><h2>Tervislik päeva- ja nädalamenüü</h2><p>Подготовка к контрольной · 11.12.2026</p></div><button type="button" class="secondary" id="menuTranslate" aria-expanded="false">🌐 Показать перевод</button><section class="text-lesson-section"><div class="lesson-pairs" id="menuTheory"></div></section><section class="text-lesson-section"><h3>Taldrikureegel</h3><div class="lesson-pairs" id="menuPlate"></div></section><button type="button" class="secondary" id="menuBack">← К предметам</button></div>';
+    function fill(id,items){
+      const target=card.querySelector('#'+id);
+      for(const [et,ru] of items){
+        const row=document.createElement('div');row.className='lesson-pair';
+        const first=document.createElement('div');first.className='lesson-de';first.lang='et';first.textContent=et;
+        const second=document.createElement('div');second.className='lesson-ru menu-ru';second.lang='ru';second.textContent=ru;second.hidden=true;second.style.display='none';second.style.marginTop='5px';
+        row.append(first,second);target.append(row);
+      }
+    }
+    fill('menuTheory',theory);fill('menuPlate',plate);
+    let shown=false;
+    const button=card.querySelector('#menuTranslate');
+    button.onclick=()=>{shown=!shown;for(const el of card.querySelectorAll('.menu-ru')){el.hidden=!shown;el.style.display=shown?'':'none';}button.textContent=shown?'🙈 Скрыть перевод':'🌐 Показать перевод';button.setAttribute('aria-expanded',String(shown));};
+    card.querySelector('#menuBack').onclick=()=>library.click();
+  };
+})();
