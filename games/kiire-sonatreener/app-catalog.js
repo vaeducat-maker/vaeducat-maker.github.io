@@ -20,7 +20,8 @@ window.EDUKASS_CATALOG=[
     {kind:"core",lang:"et",topic:"eesti-keel-2"},
     {kind:"core",lang:"et",topic:"eesti-keel-3"},
     {kind:"core",lang:"et",topic:"eesti-keel-raadio-kolar"},
-    {kind:"core",lang:"et",topic:"eesti-keel-kuulan-loen-vaatan",meta:"5 карточек · именительный падеж"}
+    {kind:"core",lang:"et",topic:"eesti-keel-kuulan-loen-vaatan",meta:"5 карточек · именительный падеж"},
+    {kind:"core",lang:"et",topic:"eesti-keel-omadussonad",meta:"27 карточек · Ma olen … / Internet võib olla … · в обе стороны"}
   ]},
   {id:"english",label:"English",icon:"🇬🇧",lessons:[
     {kind:"core",lang:"en",topic:"present-simple-words",extraMeta:"🔊 озвучка"},
