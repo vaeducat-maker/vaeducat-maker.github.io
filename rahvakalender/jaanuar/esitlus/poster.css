@@ -1,0 +1,83 @@
+/* A single fixed-composition poster in EDUKASS's illustrated infographic style. */
+.poster-sheet,.poster-sheet *{box-sizing:border-box}
+.poster-sheet{width:1120px;max-width:none;flex:none;margin:0;text-align:left;background:#fff;color:#102852;font:400 18px/1.24 Arial,Helvetica,sans-serif;overflow:hidden;transform-origin:top left;letter-spacing:0;border:0}
+.poster-sheet h1,.poster-sheet h2,.poster-sheet h3,.poster-sheet p{margin:0;letter-spacing:0;text-shadow:none}
+.poster-hero{height:240px;background:#d8eaf7 url('assets/jan-poster-banner.webp') center center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.poster-title{color:#0a245c;font-weight:900;line-height:.96;letter-spacing:-.043em!important;display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 6px #ffffffd6!important}
+.poster-title-prefix{font-size:57px;line-height:1.04}
+.poster-month{font-size:112px;font-weight:900;line-height:1;background:linear-gradient(180deg,#0b8bc8 2%,#0861a2 46%,#0a285e 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.poster-subtitle{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 28px;background:#fff2cd;border:4px solid #fff;border-radius:32px;color:#0a245c;font-weight:800;font-size:30px;line-height:1.12;box-shadow:0 3px 4px #9eb4c249}
+.poster-body{padding:10px 15px 0;display:grid;gap:10px}
+.poster-top{display:grid;grid-template-columns:0.91fr 1.09fr;gap:10px}
+.poster-panel{border:1px solid #d0e3ed;border-radius:20px;overflow:hidden;padding:14px 18px;background:#e8f4fa}
+.poster-topic{font-size:27px;font-weight:900;line-height:1.06;text-transform:uppercase;color:#0a2058;margin:0 0 9px!important;letter-spacing:-.035em!important}
+.poster-names{background:#e8f4fb}
+.poster-nature{background:#eaf4e5;border-color:#dbe9d1}
+.poster-info-content{display:flex;gap:13px;align-items:center}
+.poster-art{width:174px;aspect-ratio:3/2;flex:none;background:url('assets/jan-poster-atlas.webp') var(--tile-x,0%) var(--tile-y,0%)/300% 300% no-repeat;border-radius:0;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.poster-names-copy{flex:1}
+.poster-name{display:block;color:#19375b;font-size:27px;font-weight:800;line-height:1.15;padding-left:24px;position:relative;margin:3px 0}
+.poster-name::before{content:'';position:absolute;left:2px;top:.4em;width:12px;height:12px;border-radius:50%;background:#4f8d3c}
+.poster-name-note{font-size:19px;margin-top:8px!important;line-height:1.25}
+.poster-nature .poster-art{width:176px}
+.poster-facts{flex:1;list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:19px;line-height:1.24}
+.poster-facts li{padding-left:17px;position:relative}
+.poster-facts li:before{content:'';position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;background:#4f8d3c}
+.poster-holidays{background:#fff8ed;border-color:#f1dfc4;padding:15px 15px 15px}
+.poster-holidays>.poster-topic{font-size:34px;margin-bottom:12px!important}
+.poster-timeline{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.poster-date-column{display:grid;grid-template-rows:auto repeat(3,auto);align-content:start;gap:12px;padding:12px 10px 0;background:#fff0d9;border-radius:12px}
+.poster-period{color:#112b5a;font-size:23px;font-weight:850;line-height:1.12;text-transform:uppercase;letter-spacing:-.02em!important;margin:0 0 2px!important;padding-left:4px}
+.poster-date-column+ .poster-date-column{padding-left:10px;border-left:0;background:#e9f2f7}
+.poster-holiday{display:grid;grid-template-columns:196px 1fr;gap:11px;min-width:0;min-height:205px;align-items:start}
+.poster-date-visual{display:flex;flex-direction:column;gap:6px;min-width:0}
+.poster-date{background:linear-gradient(180deg,#ffe4b9,#ffd29b);border-radius:16px;text-align:center;color:#aa300d;font-weight:850;font-size:24px;line-height:1.05;padding:8px 4px}
+.poster-date-visual .poster-art{width:100%;border-radius:0}
+.poster-holiday-name{color:#b12c13;font-size:25px;line-height:1.05;font-weight:850;margin:3px 0 7px!important;letter-spacing:-.025em!important}
+.poster-holiday-copy{font-size:19.4px;line-height:1.24;color:#13294c}
+.poster-art-nuut{background:url('assets/nuudipaev.webp') center/cover no-repeat}
+.poster-art-kings{background:url('assets/jan-kolmekuningapaev.webp') center/cover no-repeat}
+.poster-foot{min-height:100px;padding:7px 18px;display:flex;gap:15px;align-items:center;background:#fff}
+.poster-signature{display:flex;align-items:center;gap:5px;flex:none}
+.poster-logo{width:66px;height:66px;object-fit:contain}
+.poster-brand{font-size:29px;font-weight:900;color:#133aae}
+.poster-foot-copy{font-size:14px;line-height:1.35;color:#23436d;flex:1;border-top:2px solid #4579b8;padding-top:7px}
+.poster-foot-decoration{width:132px;border-radius:0;background:url('assets/jan-poster-banner.webp') right bottom/400% auto no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 24%)}
+.poster-viewport{width:100%;max-width:100%;overflow:auto;overscroll-behavior:contain;background:#e7eff5}
+.poster-frame{position:relative;margin:0 auto;overflow:hidden;flex:none}
+.poster-frame .poster-sheet{position:absolute;inset:0 auto auto 0}
+.poster-view-controls{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;color:#173c60}
+.poster-view-controls button.poster-view-button{font:650 15px/1 system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #b5cddd;border-radius:8px;background:#fff;color:#173c60;cursor:pointer}
+.poster-view-controls button:disabled{opacity:.42}
+.poster-view-status{font:600 13px system-ui,sans-serif;min-width:40px;text-align:center}
+@page{size:A3 portrait;margin:8mm}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .standalone-toolbar,.poster-view-controls,.standalone-sources{display:none!important}
+ #posterPage,.poster-viewport,.poster-frame{width:auto!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
+ .poster-frame .poster-sheet{position:static!important;transform:none!important;zoom:.94;break-inside:avoid}
+}
+
+@media print{
+ .poster-hero{height:211px}
+ .poster-title-prefix{font-size:49px}
+ .poster-month{font-size:96px}
+ .poster-subtitle{font-size:27px}
+ .poster-top{grid-template-columns:0.9fr 1.1fr}
+ .poster-topic{font-size:26px}
+ .poster-name{font-size:31px}
+ .poster-name-note,.poster-facts,.poster-holiday-copy{font-size:23.5px;line-height:1.18}
+ .poster-info-content .poster-art{width:142px}
+ .poster-holiday{grid-template-columns:167px 1fr;gap:14px;min-height:0;padding:14px 0}
+ .poster-holiday-name{font-size:27px;margin:2px 0 7px!important}
+ .poster-date{font-size:24px;padding:7px 0}
+ .poster-date-visual .poster-art{aspect-ratio:1.5}
+ .poster-date-column{gap:0;padding:13px 12px 0;grid-template-rows:auto repeat(3,1fr)}
+ .poster-holiday+.poster-holiday{border-top:1.5px solid #b5c5ce}
+ .poster-period{font-size:25px;padding-left:0}
+ .poster-foot{min-height:82px}
+ .poster-foot-copy{font-size:17px}
+ .poster-foot-decoration{width:104px}
+ .poster-frame .poster-sheet{zoom:.938}
+}

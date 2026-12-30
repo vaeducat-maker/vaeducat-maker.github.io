@@ -27,9 +27,11 @@ function write(relativePath, content) {
     // The fallback preserves Riimikaardid's original insertion on older catalogues.
     const approvedFirst = 'id="sonasalat-talv-komplekt">';
     const gridStart = html.indexOf(anchor) + anchor.length;
-    const firstArticle = html.slice(gridStart).match(/^\s*<article\b[^>]*>/);
+    const january = html.indexOf('id="rahvakalender-jaanuar"',gridStart);
+    const start = january < 0 ? gridStart : html.indexOf('</article>',january) + '</article>'.length;
+    const firstArticle = html.slice(start).match(/^\s*<article\b[^>]*>/);
     if (firstArticle && firstArticle[0].includes(approvedFirst)) {
-      const firstEnd = html.indexOf('</article>', gridStart + firstArticle[0].length);
+      const firstEnd = html.indexOf('</article>', start + firstArticle[0].length);
       if (firstEnd === -1) throw new Error('Talv catalogue tile is missing its closing tag');
       const insertion = firstEnd + '</article>'.length;
       html = html.slice(0, insertion) + card + html.slice(insertion);

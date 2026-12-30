@@ -57,7 +57,9 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
    const p=await b.newPage({viewport:{width,height},acceptDownloads:true});
    await p.route('**/*',r=>r.request().url().startsWith(local)?r.continue():r.abort());
    const got=await p.goto(local+'/materials/#eesti-keel');assert.equal(got.status(),200);
-   const card=p.locator('#eesti-keel .category-material-grid > article').first();
+   const tiles=p.locator('#eesti-keel .category-material-grid > article');
+   assert.equal(await tiles.first().locator('h3').textContent(),'Rahvakalender: jaanuar');
+   const card=tiles.nth(1);
    assert.equal(await card.locator('h3').textContent(),'Sõnasalat: Talv');assert.match(await card.textContent(),/TASUTA/);
    assert.equal(await p.locator('#sonasalat-talv-komplekt').count(),1);
    await card.locator('.talv-catalog-media').scrollIntoViewIfNeeded();
@@ -71,7 +73,7 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
    await cardPosterTab.waitForLoadState();assert(new URL(cardPosterTab.url()).pathname.endsWith('/plakat.jpg'));await cardPosterTab.close();
    assert(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
    await card.screenshot({path:path.join(evidence,'talv-komplekt-catalog-'+width+'.png')});
-   assert.equal(await p.locator('#eesti-keel .category-material-grid > article').nth(1).locator('h3').textContent(),'Riimikaardid');
+   assert.equal(await p.locator('#eesti-keel .category-material-grid > article').nth(2).locator('h3').textContent(),'Riimikaardid');
    await card.getByRole('link',{name:/Vaata materjali/}).click();
    assert.equal(new URL(p.url()).pathname,prefix);
    assert.equal(await p.locator('main h1').textContent(),'Sõnasalat: Talv');
@@ -102,6 +104,6 @@ assert.deepEqual(kit[0].downloads.map(f=>path.posix.basename(f)).sort(),Object.k
    await p.getByText('Tagasi eesti keele materjalide juurde',{exact:false}).click();
    assert.equal(new URL(p.url()).hash,'#eesti-keel');await p.close();
   }
-  console.log('PASS: first Eesti keel card, free label, 3 exact PDF downloads, board and game, and back link, each on phone and desktop');
+  console.log('PASS: January, Talv and Riimikaardid order, free label, 3 exact PDF downloads, board and game, and back link, each on phone and desktop');
  }finally{if(b)await b.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

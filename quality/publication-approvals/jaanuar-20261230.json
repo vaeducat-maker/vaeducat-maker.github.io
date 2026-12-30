@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "ownerApproval": true,
+  "status": "owner-approved-publication",
+  "changeId": "jaanuar-20261230",
+  "publicEntry": "rahvakalender/jaanuar/index.html",
+  "catalogId": "rahvakalender-jaanuar",
+  "sourceAudit": "scripts/november-publication-browser-audit.js",
+  "allowedSharedFiles": {
+    "index.html": "c0446a96280b1f53b0c098871c3762876a19f9b7",
+    "materials/index.html": "fe38564ecbdd619d9d738495d42034ae6df5fcb0",
+    "data/catalog.json": "a7fb184fd9bfbee7577c9f24b182e16470e9c44d",
+    "home-refresh.js": "73023deb8922a370dde6292be3ac9c05a3f63389"
+  }
+}
