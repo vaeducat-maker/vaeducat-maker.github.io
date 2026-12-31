@@ -114,6 +114,7 @@ function writeReport(result,current,baseline){
 }
 
 if(require.main===module){
+  require('./restore-jaanuar.js');
   const current=readJson(currentPath);
   const baseline=readJson(baselinePath);
   const result=validateCatalog(current,baseline,{checkFiles:true});

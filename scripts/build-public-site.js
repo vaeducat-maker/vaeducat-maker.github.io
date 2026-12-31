@@ -3,6 +3,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 require('./restore-hommikulood-pdf.js');
+require('./restore-jaanuar.js');
 
 const root = path.resolve(__dirname, '..');
 const output = path.resolve(root, 'dist');
@@ -10,6 +11,24 @@ const MAX_STATIC_ASSET_BYTES = 25 * 1024 * 1024;
 const MAX_FREE_PLAN_FILES = 20_000;
 
 const publicFiles = [
+  'rahvakalender/jaanuar/Jaanuar_A3_v021.pdf',
+  'rahvakalender/jaanuar/Jaanuar_A4_v021.pdf',
+  'rahvakalender/jaanuar/Jaanuar_Facebook_1200x1500_v021.png',
+  'rahvakalender/jaanuar/esitlus/assets/edukass-logo.png',
+  'rahvakalender/jaanuar/esitlus/assets/jan-kolmekuningapaev.webp',
+  'rahvakalender/jaanuar/esitlus/assets/jan-poster-atlas.webp',
+  'rahvakalender/jaanuar/esitlus/assets/jan-poster-banner.webp',
+  'rahvakalender/jaanuar/esitlus/assets/january-film-scenes.webp',
+  'rahvakalender/jaanuar/esitlus/assets/nuudipaev.webp',
+  'rahvakalender/jaanuar/esitlus/content.js',
+  'rahvakalender/jaanuar/esitlus/index.html',
+  'rahvakalender/jaanuar/esitlus/poster.css',
+  'rahvakalender/jaanuar/esitlus/poster.html',
+  'rahvakalender/jaanuar/esitlus/poster.js',
+  'rahvakalender/jaanuar/events.js',
+  'rahvakalender/jaanuar/index.html',
+  'rahvakalender/jaanuar/reel.css',
+  'rahvakalender/jaanuar/reel.js',
   'pildiraamatud/index.html',
   'pildiraamatud/talvepaev-pargis/card-art.js',
   'pildiraamatud/talvepaev-pargis/finale.css',

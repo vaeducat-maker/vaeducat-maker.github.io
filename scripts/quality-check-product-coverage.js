@@ -63,6 +63,18 @@ function approvedPictureBookUus(){
     fs.readFileSync(path.join(ROOT,audit),'utf8').includes('PICTURE_BOOK_UUS_BROWSER_AUDIT');
 }
 function isAuthorizedSharedPublication(file){
+  // Bind the new placement to the exact approved pages and the unchanged refresh script.
+  const allowed = ['index.html','materials/index.html','data/catalog.json','home-refresh.js'];
+  if (allowed.includes(file)) {
+    const record = JSON.parse(fs.readFileSync(path.join(ROOT,'quality/publication-approvals/jaanuar-20261230.json'),'utf8'));
+    const audit = 'scripts/november-publication-browser-audit.js';
+    if (record.schemaVersion===1 && record.ownerApproval===true &&
+        record.status==='owner-approved-publication' && record.changeId==='jaanuar-20261230' &&
+        record.publicEntry==='rahvakalender/jaanuar/index.html' && record.catalogId==='rahvakalender-jaanuar' &&
+        record.sourceAudit===audit && Object.keys(record.allowedSharedFiles).length===allowed.length &&
+        allowed.every(key=>blobHash(fs.readFileSync(path.join(ROOT,key)))===record.allowedSharedFiles[key]) &&
+        fs.readFileSync(path.join(ROOT,audit),'utf8').includes('JANUARY_PUBLICATION_BROWSER_AUDIT')) return true;
+  }
   // Owner authorized exactly one homepage menu link for the new section.
   const booksHome=approvedPictureBooksHomepage();
   const booksUus=approvedPictureBookUus();

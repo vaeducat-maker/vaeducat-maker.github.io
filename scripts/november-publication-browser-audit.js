@@ -106,12 +106,19 @@ const server=http.createServer((req,res)=>{
    const uus=page.locator('main > #uus:first-child');
    const cards=uus.locator('.home-new-grid > article');
    assert.deepEqual(await cards.locator('h3').allTextContents(),[
-    'Talvepäev pargis','Sõnasalat: Talv','Rahvakalender: detsember','Ümardamine – Kristallirännak',
-    'Kirjalik arvutamine','Minu tunniplaanid – 10 kujundust'
+    'Rahvakalender: jaanuar','Talvepäev pargis','Sõnasalat: Talv','Rahvakalender: detsember','Ümardamine – Kristallirännak',
+    'Kirjalik arvutamine'
    ]);
    assert.equal(await page.locator('main > .top-december-promo').count(),0,'December only belongs in its UUS card');
    // PICTURE_BOOK_UUS_BROWSER_AUDIT: genuine silent reel and separate direct play.
-   const book=cards.first();
+   // JANUARY_PUBLICATION_BROWSER_AUDIT
+   const january=cards.first();
+   await january.locator('.jr-shot.current').waitFor();
+   assert.equal(await january.locator('iframe').count(),0);
+   assert.equal(await january.locator('[data-jan="uus / presentation"]').getAttribute('href'),'/rahvakalender/jaanuar/esitlus/');
+   assert(await january.locator('[data-reel="home"]').evaluate(n=>n.getBoundingClientRect().top<innerHeight));
+   const book=cards.nth(1);
+   await book.scrollIntoViewIfNeeded();
    const bookReel=book.locator('video');
    const bookPath='/pildiraamatud/talvepaev-pargis/';
    assert.equal(await bookReel.locator('source').getAttribute('src'),bookPath+'ulevaade.mp4');
@@ -122,7 +129,8 @@ const server=http.createServer((req,res)=>{
    assert.equal(await book.getByRole('link',{name:/Ava pildiraamat/}).getAttribute('href'),bookPath);
    assert.equal((await page.request.get(origin+bookPath+'ulevaade.mp4')).headers()['content-type'],'video/mp4');
    assert.equal((await page.request.get(origin+'/materials/riimid-preview/')).status(),200);
-   const lead=cards.nth(1);
+   const lead=cards.nth(2);
+   await page.evaluate(()=>window.scrollTo(0,0));
    const headline=await uus.locator('h1').boundingBox();
    assert(headline&&headline.y<headline.height+height,'UUS should be visible on entry');
    const reel=lead.locator('video.home-talv-reel');
@@ -139,7 +147,7 @@ const server=http.createServer((req,res)=>{
    const reelSha=require('node:crypto').createHash('sha256').update(await response.body()).digest('hex');
    assert.equal(reelSha,'148fe696bbbe92ab258d8c49df7fc69c0bf0762bb7215e9d145a37943b4b1384');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage must fit the viewport');
-   const december=cards.nth(2);
+   const december=cards.nth(3);
    assert.equal(await december.locator('.home-new-card-copy a[href="/rahvakalender/detsember/esitlus/"]').count(),1);
    assert.equal(await december.locator('iframe').count(),0,'December may not load before the visitor activates it');
    await page.emulateMedia({reducedMotion:'reduce'});
@@ -158,9 +166,9 @@ const server=http.createServer((req,res)=>{
     link.addEventListener('click',event=>event.preventDefault(),{once:true});
     link.click();
    });
-   assert.equal(await cards.nth(2).locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
-   assert.equal(await cards.nth(3).locator('.home-new-card-copy a[href="/games/umardamine/"]').count(),1);
-   assert.equal(await cards.nth(4).locator('a[href="kirjalik-arvutamine/"]').count(),1);
+   assert.equal(await cards.nth(3).locator('a[href="/rahvakalender/detsember/#plakat"]').count(),1);
+   assert.equal(await cards.nth(4).locator('.home-new-card-copy a[href="/games/umardamine/"]').count(),1);
+   assert.equal(await cards.nth(5).locator('a[href="kirjalik-arvutamine/"]').count(),1);
    assert.equal(await cards.locator('a[href*="hommikulood"]').count(),0);
    if(width===390)await page.screenshot({path:path.join(evidence,'talv-home-uus-390.png')});
    await lead.getByRole('link',{name:/Vaata komplekti/}).click();
@@ -172,6 +180,13 @@ const server=http.createServer((req,res)=>{
     ['Sonasalat Talv Click',null]
    ], 'UUS buttons send exactly one goal event each, with no visitor data');
 
+   await page.goto(origin+'/materials/#eesti-keel',{waitUntil:'domcontentloaded'});
+   assert.equal(await page.locator('#eesti-keel #rahvakalender-jaanuar a[href="/rahvakalender/jaanuar/"]').count(),2);
+   await page.locator('#rahvakalender-jaanuar .text-link').click();
+   await page.locator('[data-jan="product / presentation"]').first().click();
+   assert.equal(await page.locator('.copy h1').textContent(),'Jaanuar');
+   await page.locator('#next').click();
+   await page.getByRole('heading',{name:'Jaanuari rahvapärased nimed'}).waitFor();
    await page.goto(origin+'/materials/#eesti-keel',{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('#eesti-keel a[href="/rahvakalender/november/"]').count()>=1,true,'Missing in Eesti keel');
    assert.equal(await page.locator('#eesti-keel a[href="/rahvakalender/detsember/"]').count()>=1,true,'December missing in Eesti keel');
