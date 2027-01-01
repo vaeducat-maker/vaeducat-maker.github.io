@@ -62,7 +62,7 @@
 (()=>{const b=document.getElementById('shortcutBtn');if(!b)return;const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;if(standalone){b.textContent='✓ Готово';b.disabled=true}else{b.onclick=()=>alert('Открой меню браузера и выбери «Добавить на главный экран».')}})();
 </script>
 <script src="./trainer.js?v=20261209-1"></script>
-<script src="./app-catalog.js?v=20261209-1"></script>
+<script src="./app-catalog.js?v=20270101-1"></script>
 <script>
 (()=>{
   const card=document.getElementById('card'),libraryBtn=document.getElementById('libraryBtn'),reviewBtn=document.getElementById('reviewBtn'),deutschBtn=document.getElementById('deutschBtn'),tabEt=document.getElementById('tabEt'),tabDe=document.getElementById('tabDe'),pill=document.getElementById('pill'),sub=document.getElementById('sub');
@@ -297,6 +297,7 @@
 <script src="./literature-lesson-2.js?v=20260926-10"></script>
 <script src="./literature-rebane.js?v=20261008-1"></script>
 <script src="./literature-oma-onn.js?v=20261017-1"></script>
+<script src="./literature-arabella.js?v=20270101-1"></script>
 <script src="./literature-alice.js?v=20261019-1"></script>
 <script src="./literature-carroll.js?v=20261021-1"></script>
 <script src="./literature-alice-questions.js?v=20261107-3"></script>
@@ -330,6 +331,7 @@
 (()=>{
   const lesson=new URLSearchParams(location.search).get("lesson");
   const handlers={
+    "arabella":"litArabellaDiary",
     "alice-questions":"litAliceQuestionsLesson",
     "alice-ch2":"litAliceChapter2",
     "alice-ch3":"litAliceChapter3",
